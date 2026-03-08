@@ -1,0 +1,4329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Ascentive Acquisition</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@200;300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --black: #050508;
+            --deep: #080810;
+            --purple-dark: #1a0a2e;
+            --purple-mid: #3d1a6e;
+            --purple: #6b21a8;
+            --purple-bright: #9333ea;
+            --purple-glow: #a855f7;
+            --purple-light: #c084fc;
+            --white: #f8f4ff;
+            --grey: #8b8a9b;
+            --touch-target: 48px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--black);
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* CURSOR — desktop only */
+        .cursor,
+        .cursor-trail {
+            display: none;
+        }
+
+        @media(pointer:fine) {
+            body {
+                cursor: none;
+            }
+
+            .cursor {
+                display: block;
+                position: fixed;
+                width: 10px;
+                height: 10px;
+                background: var(--purple-glow);
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 9999;
+                transition: transform 0.1s ease;
+                box-shadow: 0 0 15px var(--purple-glow), 0 0 30px var(--purple-bright);
+            }
+
+            .cursor-trail {
+                display: block;
+                position: fixed;
+                width: 30px;
+                height: 30px;
+                border: 1px solid var(--purple-bright);
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 9998;
+                transition: all 0.15s ease;
+                opacity: 0.5;
+            }
+
+            a,
+            button,
+            .split-card,
+            .faq-question,
+            .service-card {
+                cursor: none;
+            }
+        }
+
+        /* ENTRY */
+        #entry {
+            position: fixed;
+            inset: 0;
+            background: var(--black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            flex-direction: column;
+            touch-action: manipulation;
+        }
+
+        .entry-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            animation: entryFadeIn 1.2s ease forwards;
+        }
+
+        .chevrons-container {
+            position: relative;
+            width: 100px;
+            height: 84px;
+        }
+
+        .chev {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-color: transparent;
+            border-top: none;
+        }
+
+        .chev-1 {
+            top: 0;
+            border-left: 34px solid transparent;
+            border-right: 34px solid transparent;
+            border-bottom: 24px solid var(--purple-light);
+            filter: drop-shadow(0 0 16px var(--purple-light)) drop-shadow(0 0 32px var(--purple-glow));
+            animation: chevGlow1 2.5s ease-in-out infinite alternate;
+        }
+
+        .chev-2 {
+            top: 30px;
+            border-left: 34px solid transparent;
+            border-right: 34px solid transparent;
+            border-bottom: 24px solid var(--purple-bright);
+            filter: drop-shadow(0 0 12px var(--purple-bright));
+            animation: chevGlow2 2.5s ease-in-out 0.3s infinite alternate;
+        }
+
+        .chev-3 {
+            top: 60px;
+            border-left: 34px solid transparent;
+            border-right: 34px solid transparent;
+            border-bottom: 24px solid var(--purple-mid);
+            filter: drop-shadow(0 0 6px var(--purple));
+            animation: chevGlow3 2.5s ease-in-out 0.6s infinite alternate;
+        }
+
+        @keyframes chevGlow1 {
+            from {
+                filter: drop-shadow(0 0 10px var(--purple-light)) drop-shadow(0 0 20px var(--purple-glow));
+            }
+
+            to {
+                filter: drop-shadow(0 0 28px var(--purple-light)) drop-shadow(0 0 56px var(--purple-glow)) drop-shadow(0 0 70px var(--purple-bright));
+            }
+        }
+
+        @keyframes chevGlow2 {
+            from {
+                filter: drop-shadow(0 0 8px var(--purple-bright));
+            }
+
+            to {
+                filter: drop-shadow(0 0 20px var(--purple-bright)) drop-shadow(0 0 40px var(--purple-glow));
+            }
+        }
+
+        @keyframes chevGlow3 {
+            from {
+                filter: drop-shadow(0 0 4px var(--purple));
+            }
+
+            to {
+                filter: drop-shadow(0 0 14px var(--purple)) drop-shadow(0 0 28px var(--purple-bright));
+            }
+        }
+
+        .entry-wordmark {
+            text-align: center;
+        }
+
+        .entry-wordmark h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.2rem, 8vw, 4.5rem);
+            font-weight: 400;
+            letter-spacing: 0.15em;
+            color: var(--white);
+            text-shadow: 0 0 30px rgba(168, 85, 247, 0.5);
+        }
+
+        .entry-wordmark h1 span {
+            color: var(--purple-glow);
+        }
+
+        .entry-wordmark p {
+            font-size: 0.6rem;
+            letter-spacing: 0.4em;
+            color: var(--purple-light);
+            margin-top: 6px;
+            font-weight: 300;
+        }
+
+        @keyframes entryFadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .entry-hint {
+            position: absolute;
+            bottom: 50px;
+            font-size: 0.65rem;
+            letter-spacing: 0.3em;
+            color: var(--grey);
+            animation: pulseAnim 2s ease-in-out infinite;
+            text-transform: uppercase;
+        }
+
+        @keyframes pulseAnim {
+
+            0%,
+            100% {
+                opacity: 0.4;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .entry-slide-out {
+            animation: slideUp 0.9s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+        }
+
+        @keyframes slideUp {
+            to {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+        }
+
+        /* MAIN */
+        #main-site {
+            opacity: 0;
+            transition: opacity 0.8s ease 0.4s;
+        }
+
+        #main-site.visible {
+            opacity: 1;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 500;
+            padding: 0 20px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(5, 5, 8, 0.97);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(107, 33, 168, 0.2);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .nav-chevrons {
+            position: relative;
+            width: 20px;
+            height: 18px;
+        }
+
+        .nav-chev {
+            position: absolute;
+            width: 0;
+            height: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+        }
+
+        .nav-chev-1 {
+            top: 0;
+            border-bottom: 7px solid var(--purple-light);
+            filter: drop-shadow(0 0 4px var(--purple-light));
+        }
+
+        .nav-chev-2 {
+            top: 9px;
+            border-bottom: 7px solid var(--purple-bright);
+            filter: drop-shadow(0 0 3px var(--purple-bright));
+        }
+
+        .nav-wordmark h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            font-weight: 400;
+            letter-spacing: 0.12em;
+            color: var(--white);
+        }
+
+        .nav-wordmark h2 span {
+            color: var(--purple-glow);
+        }
+
+        .nav-wordmark small {
+            display: block;
+            font-size: 0.4rem;
+            letter-spacing: 0.35em;
+            color: var(--purple-light);
+            font-weight: 300;
+        }
+
+        /* NAV DESKTOP LINKS */
+        .nav-center {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-item>button {
+            background: none;
+            border: none;
+            color: var(--grey);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 0 14px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.2s;
+        }
+
+        .nav-item>button:hover {
+            color: var(--white);
+        }
+
+        .nav-chevron-icon {
+            font-size: 9px;
+            transition: transform 0.2s;
+        }
+
+        .nav-item:hover .nav-chevron-icon {
+            transform: rotate(180deg);
+        }
+
+        /* DROPDOWN */
+        .dropdown {
+            position: absolute;
+            top: 60px;
+            left: 0;
+            background: #0e0818;
+            border: 1px solid rgba(107, 33, 168, 0.3);
+            border-radius: 10px;
+            padding: 8px;
+            min-width: 280px;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-6px);
+            transition: all 0.2s;
+            z-index: 200;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+        }
+
+        .nav-item:hover .dropdown {
+            opacity: 1;
+            pointer-events: all;
+            transform: translateY(0);
+        }
+
+        .dropdown-section-label {
+            font-size: 0.55rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--purple-bright);
+            padding: 8px 12px 4px;
+            font-weight: 500;
+        }
+
+        .dropdown a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 7px;
+            color: rgba(248, 244, 255, 0.6);
+            font-size: 0.72rem;
+            text-decoration: none;
+            transition: all 0.15s;
+            min-height: var(--touch-target);
+        }
+
+        .dropdown a:hover {
+            background: rgba(107, 33, 168, 0.2);
+            color: var(--white);
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background: rgba(107, 33, 168, 0.15);
+            margin: 6px 0;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-cta {
+            background: var(--purple-bright);
+            color: var(--white) !important;
+            border: none;
+            padding: 9px 18px;
+            font-size: 0.62rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            font-family: 'Montserrat', sans-serif;
+            border-radius: 4px;
+            min-height: 38px;
+        }
+
+        .nav-cta:hover {
+            background: var(--purple-glow);
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+        }
+
+        /* HAMBURGER */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            padding: 10px;
+            min-width: 44px;
+            min-height: 44px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--white);
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        /* MOBILE NAV */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 60px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(5, 5, 8, 0.99);
+            backdrop-filter: blur(20px);
+            z-index: 490;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 16px 0 40px;
+        }
+
+        .mobile-nav.open {
+            display: block;
+        }
+
+        .mob-section {
+            margin-bottom: 4px;
+        }
+
+        .mob-section-title {
+            font-size: 0.55rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--purple-light);
+            padding: 16px 24px 8px;
+        }
+
+        .mob-link {
+            display: flex;
+            align-items: center;
+            padding: 14px 24px;
+            color: rgba(248, 244, 255, 0.75);
+            font-size: 0.88rem;
+            text-decoration: none;
+            transition: all 0.15s;
+            min-height: var(--touch-target);
+        }
+
+        .mob-link:active {
+            background: rgba(107, 33, 168, 0.15);
+            color: var(--white);
+        }
+
+        .mob-divider {
+            height: 1px;
+            background: rgba(107, 33, 168, 0.12);
+            margin: 8px 24px;
+        }
+
+        .mob-cta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 24px 24px 0;
+            padding: 16px;
+            background: var(--purple-bright);
+            color: var(--white);
+            text-align: center;
+            font-size: 0.72rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            border-radius: 6px;
+            text-decoration: none;
+            min-height: 52px;
+        }
+
+        /* PAGES */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* SPLIT PAGE */
+        #split {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 20px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .split-bg {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 80% 60% at 30% 50%, rgba(61, 26, 110, 0.3), transparent), radial-gradient(ellipse 80% 60% at 70% 50%, rgba(26, 10, 46, 0.4), transparent);
+        }
+
+        .split-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.3rem, 5vw, 2.2rem);
+            font-weight: 300;
+            letter-spacing: 0.08em;
+            color: var(--grey);
+            text-align: center;
+            margin-bottom: 10px;
+            position: relative;
+            padding: 0 10px;
+        }
+
+        .split-subtitle {
+            font-size: 0.58rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--purple-light);
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .split-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            position: relative;
+            width: 100%;
+            max-width: 860px;
+            z-index: 2;
+        }
+
+        .split-card {
+            border: 1px solid rgba(107, 33, 168, 0.3);
+            padding: 36px 24px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            background: rgba(10, 5, 20, 0.6);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .split-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(107, 33, 168, 0.1), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .split-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--purple-glow), transparent);
+            transform: scaleX(0);
+            transition: transform 0.5s ease;
+        }
+
+        .split-card:active {
+            border-color: var(--purple-bright);
+            transform: scale(0.98);
+            box-shadow: 0 20px 60px rgba(107, 33, 168, 0.3);
+        }
+
+        .split-card:hover {
+            border-color: var(--purple-bright);
+            transform: translateY(-6px);
+            box-shadow: 0 30px 80px rgba(107, 33, 168, 0.3);
+        }
+
+        .split-card:hover::before,
+        .split-card:active::before {
+            opacity: 1;
+        }
+
+        .split-card:hover::after,
+        .split-card:active::after {
+            transform: scaleX(1);
+        }
+
+        .card-label {
+            font-size: 0.55rem;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--purple-light);
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .card-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.5rem, 4vw, 2.8rem);
+            font-weight: 400;
+            color: var(--white);
+            margin-bottom: 12px;
+            line-height: 1.1;
+        }
+
+        .card-desc {
+            font-size: 0.7rem;
+            line-height: 1.75;
+            color: var(--grey);
+            margin-bottom: 28px;
+            font-weight: 300;
+        }
+
+        .card-btn {
+            display: inline-block;
+            border: 1px solid currentColor;
+            padding: 10px 24px;
+            font-size: 0.6rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .card-btn-sme {
+            color: var(--purple-light);
+        }
+
+        .card-btn-corp {
+            color: var(--grey);
+        }
+
+        /* CORP PAGE */
+        #corp-page {
+            background: var(--black);
+        }
+
+        .corp-hero {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 90px 24px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .corp-hero-bg {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(61, 26, 110, 0.25), transparent 70%);
+        }
+
+        .corp-badge {
+            font-size: 0.58rem;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--purple-light);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            padding: 8px 18px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .corp-hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.2rem, 8vw, 5.5rem);
+            font-weight: 300;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .corp-hero p {
+            font-size: 0.8rem;
+            line-height: 2;
+            color: var(--grey);
+            max-width: 520px;
+            font-weight: 300;
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .corp-form-section {
+            max-width: 560px;
+            margin: 0 auto;
+            padding: 40px 24px 60px;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .form-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            font-weight: 400;
+            margin-bottom: 14px;
+        }
+
+        .form-header p {
+            font-size: 0.72rem;
+            color: var(--grey);
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.56rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--purple-light);
+            margin-bottom: 8px;
+            font-weight: 400;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(107, 33, 168, 0.3);
+            border-radius: 0;
+            padding: 14px 16px;
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            /* prevents iOS zoom */
+            font-weight: 300;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--purple-bright);
+            box-shadow: 0 0 20px rgba(147, 51, 234, 0.15);
+        }
+
+        .form-group select {
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            min-width: 20px;
+            accent-color: var(--purple-bright);
+            margin-top: 2px;
+        }
+
+        .checkbox-group label {
+            font-size: 0.7rem;
+            color: var(--grey);
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: transparent;
+            border: 1px solid var(--purple-bright);
+            color: var(--purple-light);
+            padding: 18px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.68rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            min-height: 56px;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--purple-bright);
+            transform: translateX(-100%);
+            transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            z-index: -1;
+        }
+
+        .submit-btn:hover,
+        .submit-btn:active {
+            color: var(--white);
+            box-shadow: 0 0 40px rgba(147, 51, 234, 0.4);
+        }
+
+        .submit-btn:hover::before,
+        .submit-btn:active::before {
+            transform: translateX(0);
+        }
+
+        /* SME PAGE */
+        #sme-page {
+            background: var(--black);
+        }
+
+        /* HERO */
+        .sme-hero {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 90px 24px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sme-hero-bg {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 100% 70% at 50% 50%, rgba(61, 26, 110, 0.3), transparent 70%), radial-gradient(ellipse 40% 40% at 20% 80%, rgba(26, 10, 46, 0.5), transparent), radial-gradient(ellipse 40% 40% at 80% 20%, rgba(107, 33, 168, 0.15), transparent);
+        }
+
+        .particles {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            background: var(--purple-glow);
+            border-radius: 50%;
+            box-shadow: 0 0 6px var(--purple-glow);
+            animation: floatParticle linear infinite;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-20px) translateX(var(--drift));
+                opacity: 0;
+            }
+        }
+
+        .sme-hero-badge {
+            font-size: 0.58rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--purple-light);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            padding: 7px 16px;
+            margin-bottom: 28px;
+            position: relative;
+            animation: fadeUp 1s ease 0.3s both;
+        }
+
+        .sme-hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.6rem, 9vw, 6rem);
+            font-weight: 300;
+            line-height: 1.05;
+            margin-bottom: 20px;
+            position: relative;
+            animation: fadeUp 1s ease 0.5s both;
+        }
+
+        .sme-hero h1 em {
+            font-style: italic;
+            color: var(--purple-light);
+        }
+
+        .sme-hero>p {
+            font-size: 0.8rem;
+            line-height: 1.9;
+            color: var(--grey);
+            max-width: 500px;
+            font-weight: 300;
+            position: relative;
+            margin-bottom: 36px;
+            animation: fadeUp 1s ease 0.7s both;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            gap: 12px;
+            position: relative;
+            animation: fadeUp 1s ease 0.9s both;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 100%;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn-primary {
+            background: var(--purple-bright);
+            color: var(--white);
+            border: 1px solid var(--purple-bright);
+            padding: 16px 28px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.65rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            box-shadow: 0 0 30px rgba(147, 51, 234, 0.35);
+            min-height: 52px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-primary:hover,
+        .btn-primary:active {
+            background: var(--purple-glow);
+            box-shadow: 0 0 60px rgba(168, 85, 247, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--purple-light);
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            padding: 16px 28px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.65rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            text-decoration: none;
+            min-height: 52px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-secondary:hover,
+        .btn-secondary:active {
+            border-color: var(--purple-bright);
+            color: var(--white);
+            background: rgba(107, 33, 168, 0.15);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            animation: fadeUp 1s ease 1.2s both;
+        }
+
+        .scroll-indicator span {
+            font-size: 0.5rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--grey);
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 36px;
+            background: linear-gradient(to bottom, var(--purple-bright), transparent);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollPulse {
+
+            0%,
+            100% {
+                opacity: 0.3;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* GENERIC SECTIONS */
+        .site-section {
+            padding: 70px 24px;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: 0.56rem;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--purple-light);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-label::before {
+            content: '';
+            width: 28px;
+            height: 1px;
+            background: var(--purple-bright);
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.7rem, 5vw, 3.2rem);
+            font-weight: 400;
+            line-height: 1.15;
+            margin-bottom: 16px;
+        }
+
+        .section-subtitle {
+            font-size: 0.76rem;
+            color: var(--grey);
+            line-height: 1.85;
+            font-weight: 300;
+            max-width: 560px;
+            margin-bottom: 40px;
+        }
+
+        /* REVEAL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* VSL */
+        .vsl-container {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: rgba(26, 10, 46, 0.6);
+            border: 1px solid rgba(107, 33, 168, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 50px;
+        }
+
+        .vsl-container::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(107, 33, 168, 0.1), transparent);
+        }
+
+        .vsl-inner {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .vsl-play {
+            width: 68px;
+            height: 68px;
+            border: 2px solid var(--purple-bright);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            transition: all 0.3s;
+            box-shadow: 0 0 30px rgba(147, 51, 234, 0.3);
+        }
+
+        .vsl-play:active {
+            background: rgba(147, 51, 234, 0.2);
+            box-shadow: 0 0 60px rgba(147, 51, 234, 0.5);
+        }
+
+        .vsl-play::after {
+            content: '';
+            width: 0;
+            height: 0;
+            border-top: 12px solid transparent;
+            border-bottom: 12px solid transparent;
+            border-left: 18px solid var(--purple-bright);
+            margin-left: 4px;
+        }
+
+        .vsl-inner p {
+            font-size: 0.6rem;
+            letter-spacing: 0.2em;
+            color: var(--grey);
+            text-transform: uppercase;
+        }
+
+        /* DIFFERENCE */
+        .difference-block {
+            background: rgba(10, 5, 20, 0.8);
+            border: 1px solid rgba(107, 33, 168, 0.2);
+            padding: 36px 24px;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .difference-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 140px;
+            height: 140px;
+            background: radial-gradient(circle, rgba(107, 33, 168, 0.12), transparent);
+            pointer-events: none;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        .col-traditional h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: var(--grey);
+            margin-bottom: 20px;
+            text-decoration: line-through;
+            text-decoration-color: rgba(168, 85, 247, 0.4);
+        }
+
+        .col-ascentive h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: var(--purple-light);
+            margin-bottom: 20px;
+        }
+
+        .compare-item {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+            align-items: flex-start;
+        }
+
+        .compare-icon {
+            width: 16px;
+            height: 16px;
+            min-width: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            margin-top: 3px;
+        }
+
+        .compare-icon.x {
+            color: #6b7280;
+        }
+
+        .compare-icon.check {
+            color: var(--purple-bright);
+        }
+
+        .compare-item p {
+            font-size: 0.7rem;
+            color: var(--grey);
+            line-height: 1.75;
+            font-weight: 300;
+        }
+
+        .col-ascentive .compare-item p {
+            color: rgba(248, 244, 255, 0.8);
+        }
+
+        .compare-icon.x::before {
+            content: '';
+            display: block;
+            width: 10px;
+            height: 2px;
+            background: rgba(139, 138, 155, 0.35);
+            border-radius: 2px;
+        }
+
+        .compare-icon.check::before {
+            content: '';
+            display: block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--purple-bright);
+            box-shadow: 0 0 8px rgba(147, 51, 234, 0.6);
+        }
+
+        /* SERVICES GRID */
+        #what-we-install {
+            scroll-margin-top: 70px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+        }
+
+        .service-card {
+            background: rgba(10, 5, 20, 0.7);
+            border: 1px solid rgba(107, 33, 168, 0.15);
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.35s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .service-card:hover {
+            border-color: rgba(147, 51, 234, 0.5);
+            background: rgba(40, 15, 70, 0.5);
+        }
+
+        .service-card:active {
+            background: rgba(40, 15, 70, 0.4);
+        }
+
+        .service-card-inner {
+            padding: 28px 22px 22px;
+        }
+
+        .service-visual {
+            height: 130px;
+            position: relative;
+            overflow: hidden;
+            background: rgba(15, 8, 30, 0.9);
+        }
+
+        /* SERVICE VISUALS — BOOKING */
+        .vis-booking {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .calendar-wrap {
+            position: relative;
+            width: 120px;
+        }
+
+        .cal-header {
+            background: rgba(147, 51, 234, 0.3);
+            border-radius: 5px 5px 0 0;
+            padding: 5px 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cal-header span {
+            font-size: 0.5rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--purple-light);
+        }
+
+        .cal-body {
+            background: rgba(10, 5, 20, 0.8);
+            border: 1px solid rgba(107, 33, 168, 0.3);
+            border-top: none;
+            border-radius: 0 0 5px 5px;
+            padding: 5px;
+        }
+
+        .cal-row {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 2px;
+            margin-bottom: 2px;
+        }
+
+        .cal-day {
+            width: 13px;
+            height: 13px;
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.35rem;
+            color: var(--grey);
+        }
+
+        .cal-day.booked {
+            background: rgba(147, 51, 234, 0.4);
+            color: var(--purple-light);
+        }
+
+        .cal-day.booked-full {
+            background: var(--purple-bright);
+            color: white;
+            animation: bookingPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes bookingPulse {
+
+            0%,
+            100% {
+                box-shadow: none;
+            }
+
+            50% {
+                box-shadow: 0 0 8px rgba(147, 51, 234, 0.6);
+            }
+        }
+
+        .cal-day.today {
+            border: 1px solid var(--purple-light);
+        }
+
+        .tick-badge {
+            position: absolute;
+            bottom: 7px;
+            right: 7px;
+            width: 20px;
+            height: 20px;
+            background: var(--purple-bright);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65rem;
+            color: white;
+            box-shadow: 0 0 10px rgba(147, 51, 234, 0.6);
+        }
+
+        .tick-badge::before {
+            content: '';
+            display: block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--purple-bright);
+        }
+
+        /* SERVICE VISUAL — DATABASE */
+        .vis-database {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .db-cols {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .db-row {
+            display: flex;
+            gap: 3px;
+            align-items: center;
+        }
+
+        .db-cell {
+            height: 9px;
+            border-radius: 2px;
+            background: rgba(107, 33, 168, 0.25);
+            border: 1px solid rgba(107, 33, 168, 0.2);
+        }
+
+        .db-cell.clean {
+            background: rgba(147, 51, 234, 0.35);
+            border-color: rgba(147, 51, 234, 0.5);
+            animation: cleanPulse 2.5s ease-in-out infinite;
+        }
+
+        .db-cell.dirty {
+            background: rgba(120, 80, 80, 0.2);
+            border-color: rgba(150, 80, 80, 0.3);
+        }
+
+        @keyframes cleanPulse {
+
+            0%,
+            100% {
+                opacity: 0.6;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .db-arrow {
+            font-size: 0.85rem;
+            color: var(--purple-light);
+            animation: arrowPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes arrowPulse {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            50% {
+                transform: translateX(3px);
+            }
+        }
+
+        /* SERVICE VISUAL — DASHBOARD */
+        .vis-dashboard {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dash-wrap {
+            width: 130px;
+        }
+
+        .dash-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 55px;
+            margin-bottom: 6px;
+        }
+
+        .dash-bar {
+            flex: 1;
+            border-radius: 3px 3px 0 0;
+            background: rgba(107, 33, 168, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dash-bar::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--purple-bright);
+            border-radius: 3px 3px 0 0;
+            animation: barGrow 2s ease-out forwards;
+        }
+
+        @keyframes barGrow {
+            from {
+                height: 0%;
+            }
+
+            to {
+                height: 100%;
+            }
+        }
+
+        .dash-bar:nth-child(1) {
+            height: 45%;
+        }
+
+        .dash-bar:nth-child(2) {
+            height: 70%;
+        }
+
+        .dash-bar:nth-child(3) {
+            height: 55%;
+        }
+
+        .dash-bar:nth-child(4) {
+            height: 85%;
+        }
+
+        .dash-bar:nth-child(5) {
+            height: 65%;
+        }
+
+        .dash-line-chart {
+            height: 28px;
+            border-bottom: 1px solid rgba(107, 33, 168, 0.3);
+            border-left: 1px solid rgba(107, 33, 168, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dash-line-chart svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* SERVICE VISUAL — WORKFLOW */
+        .vis-workflow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .wf-wrap {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .wf-node {
+            width: 26px;
+            height: 26px;
+            border-radius: 5px;
+            border: 1px solid rgba(147, 51, 234, 0.5);
+            background: rgba(107, 33, 168, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+        }
+
+        .wf-node.active {
+            background: rgba(147, 51, 234, 0.4);
+            border-color: var(--purple-bright);
+            box-shadow: 0 0 10px rgba(147, 51, 234, 0.4);
+            animation: wfBeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes wfBeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.08);
+            }
+        }
+
+        .wf-arrow {
+            font-size: 9px;
+            color: var(--purple-light);
+            animation: arrowPulse 1.5s ease-in-out infinite;
+        }
+
+        .wf-branch {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .wf-node-sm {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            border: 1px solid rgba(147, 51, 234, 0.3);
+            background: rgba(107, 33, 168, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+        }
+
+        .wf-node-sm.done {
+            background: rgba(147, 51, 234, 0.3);
+            border-color: rgba(147, 51, 234, 0.6);
+        }
+
+        .wf-node-sm.done::before {
+            content: '';
+            display: block;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--purple-light);
+            margin: auto;
+        }
+
+        /* SERVICE VISUAL — REENGAGEMENT */
+        .vis-reengagement {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .re-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            width: 140px;
+        }
+
+        .re-email {
+            background: rgba(10, 5, 20, 0.8);
+            border: 1px solid rgba(107, 33, 168, 0.25);
+            border-radius: 5px;
+            padding: 6px 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .re-email.sent {
+            border-color: rgba(147, 51, 234, 0.5);
+            background: rgba(30, 10, 55, 0.6);
+        }
+
+        .re-email.returned {
+            border-color: rgba(147, 51, 234, 0.7);
+            background: rgba(50, 15, 80, 0.5);
+            animation: returnPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes returnPulse {
+
+            0%,
+            100% {
+                box-shadow: none;
+            }
+
+            50% {
+                box-shadow: 0 0 12px rgba(147, 51, 234, 0.4);
+            }
+        }
+
+        .re-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--grey);
+        }
+
+        .re-dot.active {
+            background: var(--purple-bright);
+            box-shadow: 0 0 5px rgba(147, 51, 234, 0.6);
+        }
+
+        .re-lines {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .re-line {
+            height: 4px;
+            border-radius: 2px;
+            background: rgba(107, 33, 168, 0.3);
+        }
+
+        .re-line:first-child {
+            width: 80%;
+        }
+
+        .re-line:last-child {
+            width: 55%;
+        }
+
+        .re-badge {
+            font-size: 0.38rem;
+            letter-spacing: 0.08em;
+            color: var(--purple-light);
+            background: rgba(147, 51, 234, 0.15);
+            padding: 2px 5px;
+            border-radius: 3px;
+            white-space: nowrap;
+        }
+
+        /* SERVICE VISUAL — NURTURE */
+        .vis-nurture {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nurture-wrap {
+            width: 140px;
+        }
+
+        .nurture-email {
+            background: rgba(10, 5, 20, 0.8);
+            border: 1px solid rgba(107, 33, 168, 0.25);
+            border-radius: 5px;
+            padding: 7px 8px;
+            margin-bottom: 4px;
+        }
+
+        .nurture-to {
+            font-size: 0.38rem;
+            letter-spacing: 0.08em;
+            color: var(--purple-light);
+            margin-bottom: 2px;
+        }
+
+        .nurture-subject {
+            font-size: 0.48rem;
+            color: var(--white);
+            margin-bottom: 4px;
+        }
+
+        .nurture-highlight {
+            font-size: 0.43rem;
+            color: var(--purple-bright);
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        .nurture-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 4px;
+        }
+
+        .nurture-time {
+            font-size: 0.38rem;
+            color: var(--grey);
+        }
+
+        .nurture-status {
+            font-size: 0.38rem;
+            color: var(--purple-light);
+            background: rgba(147, 51, 234, 0.15);
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        .service-num {
+            font-size: 0.5rem;
+            letter-spacing: 0.28em;
+            color: var(--purple-bright);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .service-card h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.05rem;
+            font-weight: 400;
+            color: var(--white);
+            margin-bottom: 8px;
+            line-height: 1.2;
+        }
+
+        .service-card p {
+            font-size: 0.68rem;
+            color: var(--grey);
+            line-height: 1.75;
+            font-weight: 300;
+            margin-bottom: 14px;
+        }
+
+        .service-learn-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.58rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--purple-light);
+            transition: all 0.2s;
+            background: none;
+            border: none;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            min-height: 36px;
+        }
+
+        .service-learn-btn::after {
+            content: '→';
+            transition: transform 0.2s;
+        }
+
+        .service-learn-btn:hover::after,
+        .service-learn-btn:active::after {
+            transform: translateX(4px);
+        }
+
+        /* SERVICE PANEL */
+        .service-panel-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 5, 8, 0.7);
+            backdrop-filter: blur(8px);
+            z-index: 800;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s;
+        }
+
+        .service-panel-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .service-panel {
+            position: fixed;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: min(560px, 100vw);
+            background: #0a0514;
+            border-left: 1px solid rgba(107, 33, 168, 0.3);
+            z-index: 900;
+            transform: translateX(100%);
+            transition: transform 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 50px 32px 40px;
+        }
+
+        .service-panel.open {
+            transform: translateX(0);
+        }
+
+        .panel-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 44px;
+            height: 44px;
+            border: 1px solid rgba(107, 33, 168, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: none;
+            color: var(--grey);
+            font-size: 1.1rem;
+            transition: all 0.2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .panel-close:hover,
+        .panel-close:active {
+            border-color: var(--purple-bright);
+            color: var(--white);
+        }
+
+        .panel-badge {
+            font-size: 0.52rem;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--purple-light);
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .panel-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.5rem, 5vw, 2.4rem);
+            font-weight: 400;
+            color: var(--white);
+            margin-bottom: 12px;
+        }
+
+        .panel-intro {
+            font-size: 0.73rem;
+            color: var(--grey);
+            line-height: 1.85;
+            font-weight: 300;
+            margin-bottom: 28px;
+        }
+
+        .panel-stat-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 28px;
+        }
+
+        .panel-stat {
+            background: rgba(107, 33, 168, 0.1);
+            border: 1px solid rgba(107, 33, 168, 0.2);
+            padding: 14px 8px;
+            text-align: center;
+            border-radius: 4px;
+        }
+
+        .panel-stat-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            color: var(--purple-light);
+            display: block;
+        }
+
+        .panel-stat-label {
+            font-size: 0.5rem;
+            letter-spacing: 0.12em;
+            color: var(--grey);
+            text-transform: uppercase;
+        }
+
+        .panel-steps-title {
+            font-size: 0.55rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--purple-bright);
+            margin-bottom: 18px;
+        }
+
+        .panel-step {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 20px;
+            align-items: flex-start;
+        }
+
+        .panel-step-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            color: rgba(107, 33, 168, 0.3);
+            line-height: 1;
+            min-width: 32px;
+        }
+
+        .panel-step-content h5 {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 5px;
+        }
+
+        .panel-step-content p {
+            font-size: 0.68rem;
+            color: var(--grey);
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .panel-cta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 28px;
+            padding: 16px;
+            background: var(--purple-bright);
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.63rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            border: none;
+            width: 100%;
+            min-height: 52px;
+        }
+
+        .panel-cta:hover,
+        .panel-cta:active {
+            background: var(--purple-glow);
+            box-shadow: 0 0 30px rgba(147, 51, 234, 0.4);
+        }
+
+        /* HOW IT WORKS */
+        #how-it-works {
+            scroll-margin-top: 70px;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+
+        .process-step {
+            display: grid;
+            grid-template-columns: 60px 1fr;
+            gap: 24px;
+            padding: 36px 0;
+            border-bottom: 1px solid rgba(107, 33, 168, 0.1);
+            align-items: start;
+            transition: all 0.3s;
+        }
+
+        .step-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            color: rgba(107, 33, 168, 0.2);
+            font-weight: 300;
+            line-height: 1;
+        }
+
+        .step-content h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-weight: 400;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+
+        .step-content p {
+            font-size: 0.7rem;
+            color: var(--grey);
+            line-height: 1.9;
+            font-weight: 300;
+        }
+
+        /* ROI */
+        #why-worth-it {
+            scroll-margin-top: 70px;
+        }
+
+        .roi-section {
+            background: rgba(10, 5, 20, 0.7);
+            border: 1px solid rgba(107, 33, 168, 0.2);
+            padding: 40px 28px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .roi-section::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 240px;
+            height: 240px;
+            background: radial-gradient(circle, rgba(147, 51, 234, 0.08), transparent 70%);
+            pointer-events: none;
+        }
+
+        .roi-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .roi-text h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.4rem, 3.5vw, 2.4rem);
+            font-weight: 400;
+            color: var(--white);
+            margin-bottom: 14px;
+        }
+
+        .roi-text p {
+            font-size: 0.72rem;
+            color: var(--grey);
+            line-height: 1.85;
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+
+        .roi-points {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .roi-point {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .roi-point-icon {
+            color: var(--purple-bright);
+            font-size: 0.8rem;
+            margin-top: 2px;
+        }
+
+        .roi-point p {
+            font-size: 0.7rem;
+            color: rgba(248, 244, 255, 0.8);
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        .roi-chart-wrap {
+            position: relative;
+            height: 280px;
+        }
+
+        .roi-canvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* WIN-WIN */
+        #win-win {
+            scroll-margin-top: 70px;
+        }
+
+        .win-win-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+        }
+
+        .win-win-block {
+            background: rgba(10, 5, 20, 0.7);
+            border: 1px solid rgba(107, 33, 168, 0.15);
+            padding: 36px 24px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.35s;
+        }
+
+        .win-win-block:nth-child(2) {
+            background: rgba(61, 26, 110, 0.2);
+            border-color: rgba(107, 33, 168, 0.35);
+        }
+
+        .win-win-block:hover {
+            background: rgba(61, 26, 110, 0.25);
+            border-color: rgba(147, 51, 234, 0.4);
+        }
+
+        .win-block-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 300;
+            color: rgba(107, 33, 168, 0.18);
+            line-height: 1;
+            margin-bottom: 14px;
+        }
+
+        .win-win-block h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            font-weight: 400;
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+
+        .win-win-block p {
+            font-size: 0.68rem;
+            color: var(--grey);
+            line-height: 1.85;
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+
+        .win-link {
+            font-size: 0.56rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--purple-light);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            transition: color 0.2s;
+            min-height: 36px;
+        }
+
+        .win-link:hover,
+        .win-link:active {
+            color: var(--white);
+        }
+
+        .win-link::after {
+            content: '→';
+            transition: transform 0.2s;
+        }
+
+        .win-link:hover::after,
+        .win-link:active::after {
+            transform: translateX(5px);
+        }
+
+        /* BOOK A CALL */
+        #book-a-call {
+            scroll-margin-top: 70px;
+        }
+
+        .call-section {
+            background: rgba(10, 5, 20, 0.8);
+            border: 1px solid rgba(107, 33, 168, 0.2);
+            padding: 48px 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .call-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(107, 33, 168, 0.07), transparent);
+        }
+
+        .call-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 56px;
+            align-items: start;
+            position: relative;
+            z-index: 1;
+        }
+
+        .call-info h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.4rem, 3vw, 2.4rem);
+            font-weight: 400;
+            color: var(--white);
+            margin-bottom: 14px;
+        }
+
+        .call-info p {
+            font-size: 0.72rem;
+            color: var(--grey);
+            line-height: 1.85;
+            font-weight: 300;
+            margin-bottom: 22px;
+        }
+
+        .call-benefits {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .call-benefit {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.68rem;
+            color: rgba(248, 244, 255, 0.75);
+            font-weight: 300;
+        }
+
+        .call-benefit::before {
+            content: '—';
+            color: var(--purple-bright);
+            font-size: 0.6rem;
+        }
+
+        /* FAQ */
+        #faq {
+            scroll-margin-top: 70px;
+        }
+
+        .faq-list {
+            max-width: 780px;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid rgba(107, 33, 168, 0.12);
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: var(--white);
+            transition: color 0.3s;
+            min-height: var(--touch-target);
+            gap: 16px;
+        }
+
+        .faq-question:hover,
+        .faq-question:active {
+            color: var(--purple-light);
+        }
+
+        .faq-icon {
+            color: var(--purple-bright);
+            font-size: 1.1rem;
+            transition: transform 0.3s;
+            min-width: 18px;
+            flex-shrink: 0;
+        }
+
+        .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 320px;
+        }
+
+        .faq-answer p {
+            font-size: 0.71rem;
+            color: var(--grey);
+            line-height: 1.9;
+            font-weight: 300;
+            padding-bottom: 20px;
+        }
+
+        /* SUCCESS / FOOTER */
+        .success-msg {
+            display: none;
+            text-align: center;
+            padding: 32px 24px;
+            background: rgba(61, 26, 110, 0.15);
+            border: 1px solid rgba(147, 51, 234, 0.35);
+        }
+
+        .success-msg h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            color: var(--purple-light);
+            margin-bottom: 10px;
+        }
+
+        .success-msg p {
+            font-size: 0.7rem;
+            color: var(--grey);
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        /* GDPR */
+        .gdpr-block {
+            background: rgba(26, 10, 46, 0.5);
+            border: 1px solid rgba(107, 33, 168, 0.25);
+            border-radius: 4px;
+            padding: 16px 18px;
+            margin-bottom: 20px;
+        }
+
+        .gdpr-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .gdpr-row input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            min-width: 20px;
+            accent-color: var(--purple-bright);
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .gdpr-row label {
+            font-size: 0.67rem;
+            color: rgba(248, 244, 255, 0.65);
+            line-height: 1.75;
+            font-weight: 300;
+        }
+
+        .gdpr-row label a {
+            color: var(--purple-light);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .gdpr-row label strong {
+            color: rgba(248, 244, 255, 0.85);
+            font-weight: 500;
+        }
+
+        .gdpr-note {
+            font-size: 0.55rem;
+            color: var(--grey);
+            letter-spacing: 0.08em;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(107, 33, 168, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .gdpr-note::before {
+            content: '🔒';
+            font-size: 0.65rem;
+        }
+
+        .gdpr-error {
+            display: none;
+            font-size: 0.62rem;
+            color: #f87171;
+            margin-top: 6px;
+            letter-spacing: 0.05em;
+        }
+
+        .gdpr-error.show {
+            display: block;
+        }
+
+        /* CALENDAR MODAL */
+        .cal-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 5, 8, 0.88);
+            backdrop-filter: blur(12px);
+            z-index: 1100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .cal-modal-overlay.open {
+            display: flex;
+        }
+
+        .cal-modal {
+            background: #0a0514;
+            border: 1px solid rgba(107, 33, 168, 0.35);
+            width: 100%;
+            max-width: 680px;
+            max-height: 90vh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            position: relative;
+            border-radius: 4px;
+        }
+
+        .cal-modal-header {
+            padding: 28px 32px 20px;
+            border-bottom: 1px solid rgba(107, 33, 168, 0.15);
+        }
+
+        .cal-modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 44px;
+            height: 44px;
+            border: 1px solid rgba(107, 33, 168, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: none;
+            color: var(--grey);
+            font-size: 1.2rem;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .cal-modal-close:hover {
+            border-color: var(--purple-bright);
+            color: var(--white);
+        }
+
+        .cal-modal-badge {
+            font-size: 0.52rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--purple-light);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .cal-modal-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.4rem, 4vw, 2rem);
+            font-weight: 400;
+            color: var(--white);
+        }
+
+        .cal-modal-body {
+            padding: 24px 32px 32px;
+        }
+
+        .cal-modal-desc {
+            font-size: 0.72rem;
+            color: var(--grey);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .cal-modal-footer {
+            font-size: 0.62rem;
+            color: var(--grey);
+            text-align: center;
+            padding-top: 16px;
+            border-top: 1px solid rgba(107, 33, 168, 0.1);
+        }
+
+        /* BOOKING CONFIRMATION */
+        .confirm-modal {
+            background: #0a0514;
+            border: 1px solid rgba(107, 33, 168, 0.35);
+            width: 100%;
+            max-width: 500px;
+            border-radius: 4px;
+        }
+
+        .confirm-body {
+            padding: 44px 32px;
+            text-align: center;
+        }
+
+        .confirm-icon {
+            width: 64px;
+            height: 64px;
+            border: 2px solid var(--purple-bright);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            box-shadow: 0 0 30px rgba(147, 51, 234, 0.35);
+            animation: confirmPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes confirmPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(147, 51, 234, 0.25);
+            }
+
+            50% {
+                box-shadow: 0 0 50px rgba(147, 51, 234, 0.6);
+            }
+        }
+
+        .confirm-icon svg {
+            width: 28px;
+            height: 28px;
+            stroke: var(--purple-bright);
+            stroke-width: 2.5;
+            fill: none;
+        }
+
+        .confirm-body h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.7rem, 5vw, 2.4rem);
+            color: var(--white);
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .confirm-body h3 em {
+            color: var(--purple-light);
+            font-style: italic;
+        }
+
+        .confirm-divider {
+            width: 40px;
+            height: 1px;
+            background: var(--purple-bright);
+            margin: 18px auto;
+        }
+
+        .confirm-body p {
+            font-size: 0.74rem;
+            color: var(--grey);
+            line-height: 1.9;
+            margin-bottom: 8px;
+            max-width: 380px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .confirm-body p.hi {
+            color: rgba(248, 244, 255, 0.85);
+            font-size: 0.78rem;
+        }
+
+        @media(max-width:640px) {
+            .cal-modal-header {
+                padding: 20px 18px 16px;
+            }
+
+            .cal-modal-body {
+                padding: 18px 18px 24px;
+            }
+
+            .confirm-body {
+                padding: 32px 20px;
+            }
+        }
+
+        footer {
+            background: var(--deep);
+            border-top: 1px solid rgba(107, 33, 168, 0.12);
+            padding: 44px 24px 32px;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 44px;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-weight: 400;
+            color: var(--white);
+            margin-bottom: 4px;
+        }
+
+        .footer-brand h3 span {
+            color: var(--purple-glow);
+        }
+
+        .footer-brand .brand-sub {
+            font-size: 0.5rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--grey);
+            margin-bottom: 14px;
+        }
+
+        .footer-brand .brand-desc {
+            font-size: 0.66rem;
+            color: var(--grey);
+            line-height: 1.7;
+            max-width: 240px;
+            font-weight: 300;
+        }
+
+        .socials {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(107, 33, 168, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--grey);
+            font-size: 0.62rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover,
+        .social-link:active {
+            border-color: var(--purple-bright);
+            color: var(--purple-light);
+            box-shadow: 0 0 14px rgba(147, 51, 234, 0.25);
+            background: rgba(107, 33, 168, 0.1);
+        }
+
+        .footer-links h4 {
+            font-size: 0.52rem;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--purple-light);
+            margin-bottom: 18px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            font-size: 0.68rem;
+            color: var(--grey);
+            text-decoration: none;
+            font-weight: 300;
+            transition: color 0.3s;
+            display: block;
+            min-height: 32px;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-links a:hover,
+        .footer-links a:active {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(107, 33, 168, 0.1);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .footer-bottom p {
+            font-size: 0.6rem;
+            color: var(--grey);
+            font-weight: 300;
+        }
+
+        /* ============================
+   RESPONSIVE — TABLET (≤900px)
+============================= */
+        @media(max-width:900px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+
+            .col-traditional {
+                padding-bottom: 28px;
+                border-bottom: 1px solid rgba(107, 33, 168, 0.15);
+                margin-bottom: 4px;
+            }
+
+            .roi-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .roi-chart-wrap {
+                height: 240px;
+            }
+
+            .call-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .win-win-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .win-win-block:nth-child(2) {
+                transform: none;
+            }
+
+            .difference-block {
+                padding: 32px 20px;
+            }
+
+            .call-section {
+                padding: 36px 24px;
+            }
+
+            .roi-section {
+                padding: 36px 24px;
+            }
+
+            .split-options {
+                grid-template-columns: 1fr;
+            }
+
+            .split-card {
+                padding: 32px 24px;
+            }
+
+            .footer-top {
+                flex-wrap: wrap;
+                gap: 28px;
+            }
+        }
+
+        /* ============================
+   RESPONSIVE — MOBILE (≤640px)
+============================= */
+        @media(max-width:640px) {
+            nav {
+                padding: 0 16px;
+                height: 56px;
+            }
+
+            .nav-center {
+                display: none !important;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .mobile-nav {
+                top: 56px;
+            }
+
+            /* Entry */
+            .chevrons-container {
+                width: 80px;
+                height: 68px;
+            }
+
+            .chev-1 {
+                border-left: 28px solid transparent;
+                border-right: 28px solid transparent;
+                border-bottom: 20px solid var(--purple-light);
+            }
+
+            .chev-2 {
+                top: 25px;
+                border-left: 28px solid transparent;
+                border-right: 28px solid transparent;
+                border-bottom: 20px solid var(--purple-bright);
+            }
+
+            .chev-3 {
+                top: 50px;
+                border-left: 28px solid transparent;
+                border-right: 28px solid transparent;
+                border-bottom: 20px solid var(--purple-mid);
+            }
+
+            /* Split */
+            #split {
+                padding: 70px 16px 50px;
+            }
+
+            .split-options {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .split-card {
+                padding: 28px 20px;
+            }
+
+            .split-title {
+                font-size: 1.3rem;
+            }
+
+            /* Hero */
+            .sme-hero {
+                padding: 80px 20px 70px;
+            }
+
+            .sme-hero h1 {
+                font-size: 2.6rem;
+            }
+
+            .sme-hero>p {
+                font-size: 0.78rem;
+            }
+
+            .hero-cta-group {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                text-align: center;
+            }
+
+            /* Sections */
+            .site-section {
+                padding: 52px 20px;
+            }
+
+            .section-title {
+                font-size: 1.7rem;
+            }
+
+            /* Difference */
+            .two-col {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .difference-block {
+                padding: 24px 18px;
+            }
+
+            /* Services */
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .service-panel {
+                width: 100vw;
+                padding: 44px 20px 32px;
+            }
+
+            .panel-stat-row {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            /* Process */
+            .process-step {
+                grid-template-columns: 50px 1fr;
+                gap: 16px;
+                padding: 28px 0;
+            }
+
+            .step-num {
+                font-size: 2.4rem;
+            }
+
+            /* ROI */
+            .roi-layout {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            .roi-chart-wrap {
+                height: 200px;
+            }
+
+            .roi-section {
+                padding: 28px 18px;
+            }
+
+            /* Win-Win */
+            .win-win-grid {
+                grid-template-columns: 1fr;
+                gap: 2px;
+            }
+
+            .win-win-block {
+                padding: 28px 20px;
+            }
+
+            .win-win-block:nth-child(2) {
+                transform: none;
+            }
+
+            /* Book */
+            .call-layout {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .call-section {
+                padding: 28px 18px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            /* Footer */
+            .footer-top {
+                flex-direction: column;
+                gap: 32px;
+            }
+
+            .footer-links {
+                min-width: 120px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            /* Corp */
+            .corp-hero {
+                padding: 80px 20px 50px;
+            }
+        }
+
+        /* ============================
+   RESPONSIVE — SMALL MOBILE (≤380px)
+============================= */
+        @media(max-width:380px) {
+            .sme-hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .panel-stat-row {
+                grid-template-columns: 1fr 1fr;
+                gap: 6px;
+            }
+
+            .panel-stat:last-child {
+                grid-column: 1/-1;
+            }
+
+            .two-col {
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-trail" id="cursorTrail"></div>
+
+    <!-- ENTRY -->
+    <div id="entry">
+        <div class="entry-logo">
+            <div class="chevrons-container">
+                <div class="chev chev-1"></div>
+                <div class="chev chev-2"></div>
+                <div class="chev chev-3"></div>
+            </div>
+            <div class="entry-wordmark">
+                <h1>ASCENTIVE<span>.</span></h1>
+                <p>A C Q U I S I T I O N</p>
+            </div>
+        </div>
+        <div class="entry-hint">Tap to enter</div>
+    </div>
+
+    <!-- MAIN SITE -->
+    <div id="main-site">
+
+        <!-- NAV -->
+        <nav id="navbar">
+            <a href="#" class="nav-logo" onclick="goHome();return false;">
+                <div class="nav-chevrons">
+                    <div class="nav-chev nav-chev-1"></div>
+                    <div class="nav-chev nav-chev-2"></div>
+                </div>
+                <div class="nav-wordmark">
+                    <h2>ASCENTIVE<span>.</span></h2>
+                    <small>ACQUISITION</small>
+                </div>
+            </a>
+
+            <!-- DESKTOP NAV -->
+            <div class="nav-center" id="navCenter">
+                <div class="nav-item">
+                    <button>What We Do <span class="nav-chevron-icon">▾</span></button>
+                    <div class="dropdown">
+                        <div class="dropdown-section-label">Overview</div>
+                        <a href="#" onclick="scrollToSME('how-ascentive-works');return false;">How Ascentive Works</a>
+                        <a href="#" onclick="scrollToSME('why-different');return false;">Why We're Different</a>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-section-label">What We Install</div>
+                        <a href="#" onclick="scrollToSME('what-we-install');openPanel('booking');return false;">Booking
+                            Automation</a>
+                        <a href="#"
+                            onclick="scrollToSME('what-we-install');openPanel('database');return false;">Database
+                            Cleaning</a>
+                        <a href="#"
+                            onclick="scrollToSME('what-we-install');openPanel('dashboard');return false;">Reporting
+                            Dashboards</a>
+                        <a href="#" onclick="scrollToSME('what-we-install');openPanel('workflow');return false;">AI
+                            Workflow Optimisation</a>
+                        <a href="#"
+                            onclick="scrollToSME('what-we-install');openPanel('reengagement');return false;">Re-Engagement
+                            Campaigns</a>
+                        <a href="#" onclick="scrollToSME('what-we-install');openPanel('nurture');return false;">Lead
+                            Nurturing Systems</a>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    <button>How It Works <span class="nav-chevron-icon">▾</span></button>
+                    <div class="dropdown">
+                        <div class="dropdown-section-label">Our Process</div>
+                        <a href="#" onclick="scrollToSME('how-it-works');return false;">The Process Step-by-Step</a>
+                        <a href="#" onclick="scrollToSME('why-worth-it');return false;">Why It's Worth It</a>
+                        <a href="#" onclick="scrollToSME('win-win');return false;">The Ascentive Win-Win</a>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    <button>FAQ <span class="nav-chevron-icon">▾</span></button>
+                    <div class="dropdown">
+                        <div class="dropdown-section-label">Help</div>
+                        <a href="#" onclick="scrollToSME('faq');return false;">Frequently Asked Questions</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-right">
+                <button class="nav-cta" onclick="scrollToSME('book-a-call')">Book a Call</button>
+                <button class="hamburger" id="hamburgerBtn" onclick="toggleMobileNav()">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- MOBILE NAV -->
+        <div class="mobile-nav" id="mobileNav">
+            <div class="mob-section">
+                <div class="mob-section-title">What We Do</div>
+                <a class="mob-link" href="#"
+                    onclick="scrollToSME('how-ascentive-works');closeMobileNav();return false;">How Ascentive Works</a>
+                <a class="mob-link" href="#" onclick="scrollToSME('why-different');closeMobileNav();return false;">Why
+                    We're Different</a>
+                <a class="mob-link" href="#"
+                    onclick="scrollToSME('what-we-install');closeMobileNav();return false;">What We Install</a>
+            </div>
+            <div class="mob-divider"></div>
+            <div class="mob-section">
+                <div class="mob-section-title">How It Works</div>
+                <a class="mob-link" href="#" onclick="scrollToSME('how-it-works');closeMobileNav();return false;">The
+                    Process</a>
+                <a class="mob-link" href="#" onclick="scrollToSME('why-worth-it');closeMobileNav();return false;">Why
+                    It's Worth It</a>
+                <a class="mob-link" href="#" onclick="scrollToSME('win-win');closeMobileNav();return false;">The
+                    Win-Win</a>
+            </div>
+            <div class="mob-divider"></div>
+            <div class="mob-section">
+                <a class="mob-link" href="#" onclick="scrollToSME('faq');closeMobileNav();return false;">FAQ</a>
+            </div>
+            <a class="mob-cta" href="#" onclick="scrollToSME('book-a-call');closeMobileNav();return false;">Book a Free
+                Call</a>
+        </div>
+
+        <!-- SPLIT PAGE -->
+        <div id="split-page" class="page active">
+            <div id="split">
+                <div class="split-bg"></div>
+                <p class="split-title reveal">Where does your business stand today?</p>
+                <p class="split-subtitle reveal">Choose your path forward</p>
+                <div class="split-options reveal">
+                    <div class="split-card" onclick="showPage('sme')">
+                        <span class="card-label">Path A</span>
+                        <h2 class="card-title">Growing Business</h2>
+                        <p class="card-desc">You're scaling, ambitious, and ready to install systems that turn effort
+                            into momentum. Built for businesses that move fast and want to grow smarter.</p>
+                        <span class="card-btn card-btn-sme">Enter →</span>
+                    </div>
+                    <div class="split-card" onclick="showPage('corp')">
+                        <span class="card-label">Path B</span>
+                        <h2 class="card-title">Enterprise</h2>
+                        <p class="card-desc">Large-scale operations, complex infrastructure, enterprise-grade solutions.
+                            We're building something exceptional for you — and it's almost ready.</p>
+                        <span class="card-btn card-btn-corp">Learn More →</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CORP PAGE -->
+        <div id="corp-page" class="page">
+            <div class="corp-hero">
+                <div class="corp-hero-bg"></div>
+                <span class="corp-badge">Enterprise Division — Coming Soon</span>
+                <h1>Built for Those<br>Who <em style="font-style:italic;color:var(--purple-light)">Lead</em> Industries
+                </h1>
+                <p>We're engineering something purpose-built for enterprise. A solution that matches the scale, nuance,
+                    and ambition of organisations that don't settle for off-the-shelf.</p>
+                <button class="btn-primary"
+                    onclick="document.getElementById('corp-signup').scrollIntoView({behavior:'smooth'})">Register
+                    Interest</button>
+            </div>
+            <div id="corp-signup" class="corp-form-section">
+                <div class="form-header">
+                    <h2>Secure Priority Access</h2>
+                    <p>Our Enterprise offering is in final development. Leave your details and you'll be among the first
+                        contacted when we open — before public launch.</p>
+                </div>
+                <form id="corpForm" onsubmit="handleCorpSubmit(event)">
+                    <div class="form-row">
+                        <div class="form-group"><label>First Name</label><input type="text" placeholder="James" required
+                                autocomplete="given-name"></div>
+                        <div class="form-group"><label>Last Name</label><input type="text" placeholder="Anderson"
+                                required autocomplete="family-name"></div>
+                    </div>
+                    <div class="form-group"><label>Company Name</label><input type="text"
+                            placeholder="Your organisation" required autocomplete="organization"></div>
+                    <div class="form-group"><label>Business Email</label><input type="email"
+                            placeholder="james@company.com" required autocomplete="email"></div>
+                    <div class="gdpr-block">
+                        <div class="gdpr-row">
+                            <input type="checkbox" id="corpGdpr" required>
+                            <label for="corpGdpr"><strong>I consent to Ascentive Acquisition processing my personal
+                                    data</strong> to contact me about the Enterprise offering, in line with the <a
+                                    href="#" onclick="return false;">Privacy Policy</a>. I can withdraw consent at any
+                                time by emailing <a href="mailto:privacy@ascentive.co.uk">privacy@ascentive.co.uk</a>.
+                                *</label>
+                        </div>
+                        <div class="gdpr-error" id="corpGdprError">Please accept our data processing terms to continue.
+                        </div>
+                        <div class="gdpr-note">Your data is stored securely, never sold, processed under UK GDPR.</div>
+                    </div>
+                    <button type="submit" class="submit-btn">Register My Interest</button>
+                </form>
+                <div class="success-msg" id="corpSuccess">
+                    <h3>You're on the list.</h3>
+                    <p>We'll be in touch when Enterprise goes live. You're ahead of the queue.</p>
+                </div>
+            </div>
+            <footer>
+                <div class="footer-bottom" style="border-top:none;padding-top:0;">
+                    <p>© 2025 Ascentive Acquisition. All rights reserved.</p>
+                    <a href="#" onclick="goHome();return false;"
+                        style="font-size:0.62rem;color:var(--purple-light);text-decoration:none;">← Back to Entry</a>
+                </div>
+            </footer>
+        </div>
+
+        <!-- SME PAGE -->
+        <div id="sme-page" class="page">
+
+            <!-- HERO -->
+            <div id="sme-hero" class="sme-hero">
+                <div class="sme-hero-bg"></div>
+                <div class="particles" id="particleContainer"></div>
+                <span class="sme-hero-badge">AI Automation — Built Around You</span>
+                <h1>Your Business.<br><em>Automated</em> to Ascend.</h1>
+                <p>Most automation agencies hand you a generic system and walk away. We build around the specific way
+                    you operate — because the right solution isn't always the most popular one.</p>
+                <div class="hero-cta-group">
+                    <button class="btn-primary" onclick="scrollToSME('book-a-call')">Book Your Free Call</button>
+                    <button class="btn-secondary" onclick="scrollToSME('how-ascentive-works')">See How It Works</button>
+                </div>
+                <div class="scroll-indicator"><span>Scroll</span>
+                    <div class="scroll-line"></div>
+                </div>
+            </div>
+
+            <!-- HOW ASCENTIVE WORKS -->
+            <div id="how-ascentive-works" style="scroll-margin-top:70px;">
+                <div class="site-section">
+                    <p class="section-label reveal">How Ascentive Works</p>
+                    <h2 class="section-title reveal">Watch: The Ascentive Method</h2>
+                    <p class="section-subtitle reveal">In under 5 minutes, see exactly how we identify, build, and
+                        install systems that compound your growth — without you having to become a tech expert.</p>
+                    <div class="vsl-container reveal">
+                        <div class="vsl-inner">
+                            <div class="vsl-play"></div>
+                            <p>How Ascentive Works — 4 min overview</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WHY DIFFERENT -->
+            <div id="why-different" style="scroll-margin-top:70px;">
+                <div class="site-section" style="padding-top:0;">
+                    <p class="section-label reveal">Why We're Different</p>
+                    <h2 class="section-title reveal">The industry is selling you systems built for someone else.</h2>
+                    <p class="section-subtitle reveal">Most AI automation providers deploy the same playbook across
+                        every client — fast to sell, easy to install, and fundamentally disconnected from how your
+                        business actually runs.</p>
+                    <div class="difference-block reveal">
+                        <div class="two-col">
+                            <div class="col-traditional">
+                                <h3>Traditional Tech Agencies</h3>
+                                <div class="compare-item">
+                                    <div class="compare-icon x"></div>
+                                    <p>One-size-fits-all systems deployed at scale with minimal discovery</p>
+                                </div>
+                                <div class="compare-item">
+                                    <div class="compare-icon x"></div>
+                                    <p>AI tools configured for the average business, not your specific workflows</p>
+                                </div>
+                                <div class="compare-item">
+                                    <div class="compare-icon x"></div>
+                                    <p>Automation handoffs with little onboarding or strategic alignment</p>
+                                </div>
+                                <div class="compare-item">
+                                    <div class="compare-icon x"></div>
+                                    <p>Metrics that look good on reports but don't reflect real business outcomes</p>
+                                </div>
+                                <div class="compare-item">
+                                    <div class="compare-icon x"></div>
+                                    <p>Locked-in contracts with solutions that become outdated quickly</p>
+                                </div>
+                            </div>
+                            <div class="col-ascentive">
+                                <h3>The Ascentive Approach</h3>
+                                <div class="compare-item">
+                                    <div class="compare-icon check"></div>
+                                    <p>Deep discovery before a single system is built — we understand you first</p>
+                                </div>
+                                <div class="compare-item">
+                                    <div class="compare-icon check"></div>
+                                    <p>Custom-configured automation that integrates into your existing stack</p>
+                                </div>
+                                <div class="compare-item">
+                                    <div class="compare-icon check"></div>
+                                    <p>Full strategic onboarding, training, and a human point of contact throughout</p>
+                                </div>
+                                <div class="compare-item">
+                                    <div class="compare-icon check"></div>
+                                    <p>KPIs tied to your actual growth goals — not vanity metrics</p>
+                                </div>
+                                <div class="compare-item">
+                                    <div class="compare-icon check"></div>
+                                    <p>Evolving systems that adapt as your business scales and your market shifts</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WHAT WE INSTALL -->
+            <div id="what-we-install" style="scroll-margin-top:70px;">
+                <div class="site-section" style="padding-top:0;">
+                    <p class="section-label reveal">What We Install</p>
+                    <h2 class="section-title reveal">Six Systems.<br>One Compounding Machine.</h2>
+                    <p class="section-subtitle reveal">Each system is engineered to work independently or as an
+                        interconnected stack. Tap any to see exactly how we build and deploy it in your business.</p>
+                    <div class="services-grid reveal">
+
+                        <!-- BOOKING -->
+                        <div class="service-card" id="card-booking" onclick="openPanel('booking')">
+                            <div class="service-visual vis-booking">
+                                <div class="calendar-wrap">
+                                    <div class="cal-header"><span>March 2025</span><span></span></div>
+                                    <div class="cal-body">
+                                        <div class="cal-row">
+                                            <div class="cal-day">M</div>
+                                            <div class="cal-day">T</div>
+                                            <div class="cal-day">W</div>
+                                            <div class="cal-day">T</div>
+                                            <div class="cal-day">F</div>
+                                            <div class="cal-day">S</div>
+                                            <div class="cal-day">S</div>
+                                        </div>
+                                        <div class="cal-row">
+                                            <div class="cal-day"></div>
+                                            <div class="cal-day"></div>
+                                            <div class="cal-day"></div>
+                                            <div class="cal-day booked">1</div>
+                                            <div class="cal-day booked">2</div>
+                                            <div class="cal-day">3</div>
+                                            <div class="cal-day">4</div>
+                                        </div>
+                                        <div class="cal-row">
+                                            <div class="cal-day booked">5</div>
+                                            <div class="cal-day booked-full today">6</div>
+                                            <div class="cal-day booked">7</div>
+                                            <div class="cal-day booked">8</div>
+                                            <div class="cal-day booked">9</div>
+                                            <div class="cal-day">10</div>
+                                            <div class="cal-day">11</div>
+                                        </div>
+                                        <div class="cal-row">
+                                            <div class="cal-day booked">12</div>
+                                            <div class="cal-day booked">13</div>
+                                            <div class="cal-day booked-full">14</div>
+                                            <div class="cal-day booked">15</div>
+                                            <div class="cal-day booked">16</div>
+                                            <div class="cal-day">17</div>
+                                            <div class="cal-day">18</div>
+                                        </div>
+                                        <div class="cal-row">
+                                            <div class="cal-day booked">19</div>
+                                            <div class="cal-day booked-full">20</div>
+                                            <div class="cal-day booked">21</div>
+                                            <div class="cal-day booked">22</div>
+                                            <div class="cal-day booked">23</div>
+                                            <div class="cal-day">24</div>
+                                            <div class="cal-day">25</div>
+                                        </div>
+                                    </div>
+                                    <div class="tick-badge"></div>
+                                </div>
+                            </div>
+                            <div class="service-card-inner">
+                                <span class="service-num">01</span>
+                                <h4>Booking Automation</h4>
+                                <p>Eliminate friction from your scheduling. Intelligent systems that qualify, book, and
+                                    confirm prospects without lifting a finger.</p>
+                                <button class="service-learn-btn"
+                                    onclick="event.stopPropagation();openPanel('booking')">How we build this</button>
+                            </div>
+                        </div>
+
+                        <!-- DATABASE -->
+                        <div class="service-card" id="card-database" onclick="openPanel('database')">
+                            <div class="service-visual vis-database">
+                                <div class="db-cols">
+                                    <div class="db-row">
+                                        <div class="db-cell dirty" style="width:44px"></div>
+                                        <div class="db-cell dirty" style="width:26px"></div>
+                                        <div class="db-cell dirty" style="width:36px"></div>
+                                    </div>
+                                    <div class="db-row">
+                                        <div class="db-cell dirty" style="width:30px"></div>
+                                        <div class="db-cell dirty" style="width:48px"></div>
+                                        <div class="db-cell dirty" style="width:22px"></div>
+                                    </div>
+                                    <div class="db-row">
+                                        <div class="db-cell dirty" style="width:40px"></div>
+                                        <div class="db-cell dirty" style="width:30px"></div>
+                                        <div class="db-cell dirty" style="width:44px"></div>
+                                    </div>
+                                </div>
+                                <div class="db-arrow">→</div>
+                                <div class="db-cols">
+                                    <div class="db-row">
+                                        <div class="db-cell clean" style="width:44px"></div>
+                                        <div class="db-cell clean" style="width:26px"></div>
+                                        <div class="db-cell clean" style="width:36px"></div>
+                                    </div>
+                                    <div class="db-row">
+                                        <div class="db-cell clean" style="width:30px"></div>
+                                        <div class="db-cell clean" style="width:48px"></div>
+                                        <div class="db-cell clean" style="width:22px"></div>
+                                    </div>
+                                    <div class="db-row">
+                                        <div class="db-cell clean" style="width:40px"></div>
+                                        <div class="db-cell clean" style="width:30px"></div>
+                                        <div class="db-cell clean" style="width:44px"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="service-card-inner">
+                                <span class="service-num">02</span>
+                                <h4>Database Cleaning</h4>
+                                <p>Transform messy CRM data into a clean, segmented asset. Stop losing opportunities
+                                    buried in outdated, duplicate contacts.</p>
+                                <button class="service-learn-btn"
+                                    onclick="event.stopPropagation();openPanel('database')">How we build this</button>
+                            </div>
+                        </div>
+
+                        <!-- DASHBOARD -->
+                        <div class="service-card" id="card-dashboard" onclick="openPanel('dashboard')">
+                            <div class="service-visual vis-dashboard">
+                                <div class="dash-wrap">
+                                    <div class="dash-bars">
+                                        <div class="dash-bar" style="height:45%"></div>
+                                        <div class="dash-bar" style="height:70%"></div>
+                                        <div class="dash-bar" style="height:55%"></div>
+                                        <div class="dash-bar" style="height:85%"></div>
+                                        <div class="dash-bar" style="height:65%"></div>
+                                    </div>
+                                    <div class="dash-line-chart">
+                                        <svg viewBox="0 0 130 28" preserveAspectRatio="none">
+                                            <polyline points="0,24 26,17 52,21 78,11 104,7 130,2" fill="none"
+                                                stroke="rgba(147,51,234,0.7)" stroke-width="1.5" />
+                                            <polyline points="0,24 26,17 52,21 78,11 104,7 130,2" fill="none"
+                                                stroke="rgba(168,85,247,0.25)" stroke-width="3" />
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="service-card-inner">
+                                <span class="service-num">03</span>
+                                <h4>Reporting Dashboards</h4>
+                                <p>Real-time visibility into what matters most. Dashboards built around your KPIs — live
+                                    metrics and business intelligence.</p>
+                                <button class="service-learn-btn"
+                                    onclick="event.stopPropagation();openPanel('dashboard')">How we build this</button>
+                            </div>
+                        </div>
+
+                        <!-- WORKFLOW -->
+                        <div class="service-card" id="card-workflow" onclick="openPanel('workflow')">
+                            <div class="service-visual vis-workflow">
+                                <div class="wf-wrap">
+                                    <div class="wf-branch">
+                                        <div class="wf-node-sm">IN</div>
+                                        <div class="wf-node-sm">CRM</div>
+                                        <div class="wf-node-sm">LD</div>
+                                    </div>
+                                    <div class="wf-arrow">→</div>
+                                    <div class="wf-node active">AI</div>
+                                    <div class="wf-arrow">→</div>
+                                    <div class="wf-branch">
+                                        <div class="wf-node-sm done"></div>
+                                        <div class="wf-node-sm done"></div>
+                                        <div class="wf-node-sm done"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="service-card-inner">
+                                <span class="service-num">04</span>
+                                <h4>AI Workflow Optimisation</h4>
+                                <p>Map, audit, and rebuild your internal workflows around AI — removing bottlenecks and
+                                    replacing manual tasks with intelligent automation.</p>
+                                <button class="service-learn-btn"
+                                    onclick="event.stopPropagation();openPanel('workflow')">How we build this</button>
+                            </div>
+                        </div>
+
+                        <!-- RE-ENGAGEMENT -->
+                        <div class="service-card" id="card-reengagement" onclick="openPanel('reengagement')">
+                            <div class="service-visual vis-reengagement">
+                                <div class="re-wrap">
+                                    <div class="re-email sent">
+                                        <div class="re-dot active"></div>
+                                        <div class="re-lines">
+                                            <div class="re-line"></div>
+                                            <div class="re-line"></div>
+                                        </div>
+                                        <div class="re-badge">Sent</div>
+                                    </div>
+                                    <div class="re-email sent">
+                                        <div class="re-dot active"></div>
+                                        <div class="re-lines">
+                                            <div class="re-line"></div>
+                                            <div class="re-line"></div>
+                                        </div>
+                                        <div class="re-badge">Opened</div>
+                                    </div>
+                                    <div class="re-email returned">
+                                        <div class="re-dot active"></div>
+                                        <div class="re-lines">
+                                            <div class="re-line"></div>
+                                            <div class="re-line"></div>
+                                        </div>
+                                        <div class="re-badge" style="color:#a5f3a5;background:rgba(50,120,50,0.2);">
+                                            Replied</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="service-card-inner">
+                                <span class="service-num">05</span>
+                                <h4>Re-Engagement Campaigns</h4>
+                                <p>Win back cold leads and lapsed clients with precision-targeted sequences that speak
+                                    to exactly where they are right now.</p>
+                                <button class="service-learn-btn"
+                                    onclick="event.stopPropagation();openPanel('reengagement')">How we build
+                                    this</button>
+                            </div>
+                        </div>
+
+                        <!-- LEAD NURTURING -->
+                        <div class="service-card" id="card-nurture" onclick="openPanel('nurture')">
+                            <div class="service-visual vis-nurture">
+                                <div class="nurture-wrap">
+                                    <div class="nurture-email">
+                                        <div class="nurture-to">To: Sarah Mitchell</div>
+                                        <div class="nurture-subject">Following up on your goals...</div>
+                                        <div class="nurture-highlight">Saw you're scaling your team this quarter. Here's
+                                            how we helped a similar business add 40% more booked calls...</div>
+                                        <div class="nurture-footer">
+                                            <div class="nurture-time">Sent automatically</div>
+                                            <div class="nurture-status">Personalised</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="service-card-inner">
+                                <span class="service-num">06</span>
+                                <h4>Lead Nurturing Systems</h4>
+                                <p>Automated follow-up that feels genuinely personal. Intelligent sequences that move
+                                    prospects from curious to ready.</p>
+                                <button class="service-learn-btn"
+                                    onclick="event.stopPropagation();openPanel('nurture')">How we build this</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOW IT WORKS -->
+            <div id="how-it-works" style="scroll-margin-top:70px;">
+                <div class="site-section">
+                    <p class="section-label reveal">How It Works</p>
+                    <h2 class="section-title reveal">From First Call to<br>Full Implementation</h2>
+                    <p class="section-subtitle reveal">A clear, structured path with no guesswork. Here's exactly how we
+                        go from understanding your business to building systems that perform.</p>
+                    <div class="process-steps">
+                        <div class="process-step reveal">
+                            <div class="step-num">01</div>
+                            <div class="step-content">
+                                <h4>Discovery Call</h4>
+                                <p>We spend time understanding your operations, goals, team, and pain points before
+                                    anything is built. No pitch decks. Just an honest conversation about what actually
+                                    needs solving.</p>
+                            </div>
+                        </div>
+                        <div class="process-step reveal">
+                            <div class="step-num">02</div>
+                            <div class="step-content">
+                                <h4>Strategic Audit</h4>
+                                <p>We map your current workflows, identify where time and revenue are being lost, and
+                                    outline where AI automation creates the highest-leverage impact for your specific
+                                    business.</p>
+                            </div>
+                        </div>
+                        <div class="process-step reveal">
+                            <div class="step-num">03</div>
+                            <div class="step-content">
+                                <h4>Custom Build</h4>
+                                <p>Our team configures and connects your automation stack — built for how you operate,
+                                    integrated into your tools, and thoroughly tested before it goes live.</p>
+                            </div>
+                        </div>
+                        <div class="process-step reveal">
+                            <div class="step-num">04</div>
+                            <div class="step-content">
+                                <h4>Onboarding & Handover</h4>
+                                <p>We don't install and disappear. You get full training, documentation, and a
+                                    walkthrough so your team owns the systems confidently from day one.</p>
+                            </div>
+                        </div>
+                        <div class="process-step reveal">
+                            <div class="step-num">05</div>
+                            <div class="step-content">
+                                <h4>Ongoing Optimisation</h4>
+                                <p>As your business evolves, so do your systems. We monitor, refine, and layer in new
+                                    capabilities — keeping your automation ahead of where you're growing.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="text-align:center;margin-top:44px;" class="reveal">
+                        <button class="btn-primary" onclick="scrollToSME('book-a-call')">Start With a Free Call</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WHY IT'S WORTH IT -->
+            <div id="why-worth-it" style="scroll-margin-top:70px;">
+                <div class="site-section">
+                    <p class="section-label reveal">Why It's Worth It</p>
+                    <h2 class="section-title reveal">Your Investment Buys Back<br>Time — and Brings in More Revenue</h2>
+                    <div class="roi-section reveal">
+                        <div class="roi-layout">
+                            <div class="roi-text">
+                                <h3>The simple maths behind automation ROI</h3>
+                                <p>Most business owners are spending 15–20 hours a week on tasks that a well-built
+                                    system can handle in seconds. That time has a cost — and so does every lead that
+                                    falls through the cracks.</p>
+                                <p>When you automate the right things, two things happen: your operational cost drops,
+                                    and your client pipeline expands. The chart shows the compounding effect over 12
+                                    months.</p>
+                                <div class="roi-points">
+                                    <div class="roi-point"><span class="roi-point-icon">↑</span>
+                                        <p><strong style="color:var(--white)">Time recovered:</strong> Average 14
+                                            hrs/week freed from manual follow-up, scheduling, and reporting</p>
+                                    </div>
+                                    <div class="roi-point"><span class="roi-point-icon">↑</span>
+                                        <p><strong style="color:var(--white)">Pipeline growth:</strong> Automated
+                                            nurture and re-engagement adds 30–60% more qualified conversations</p>
+                                    </div>
+                                    <div class="roi-point"><span class="roi-point-icon">↑</span>
+                                        <p><strong style="color:var(--white)">Conversion lift:</strong> Faster follow-up
+                                            and personalised sequences lift close rates by an average of 2.4×</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="roi-chart-wrap">
+                                <canvas id="roiChart" class="roi-canvas"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WIN-WIN -->
+            <div id="win-win" style="scroll-margin-top:70px;">
+                <div class="site-section">
+                    <p class="section-label reveal">The Ascentive Solution</p>
+                    <h2 class="section-title reveal">A Win-Win by Design</h2>
+                    <p class="section-subtitle reveal">We only succeed when you do. That's not a tagline — it's the
+                        structure of how we work.</p>
+                    <div class="win-win-grid reveal">
+                        <div class="win-win-block">
+                            <div class="win-block-num">01</div>
+                            <h3>You Win Time</h3>
+                            <p>Every hour your team spends on repetitive tasks is an hour not spent on growth. Our
+                                systems eliminate the operational drag so your people focus on what only humans can do.
+                            </p>
+                            <a class="win-link" href="#" onclick="scrollToSME('book-a-call');return false;">Talk to
+                                us</a>
+                        </div>
+                        <div class="win-win-block">
+                            <div class="win-block-num">02</div>
+                            <h3>You Win Clients</h3>
+                            <p>Faster follow-up. Smarter sequences. A pipeline that never goes cold. The systems we
+                                install don't just save time — they create consistent, compounding client acquisition.
+                            </p>
+                            <a class="win-link" href="#" onclick="scrollToSME('what-we-install');return false;">See what
+                                we install</a>
+                        </div>
+                        <div class="win-win-block">
+                            <div class="win-block-num">03</div>
+                            <h3>We Win Together</h3>
+                            <p>We're not a vendor. We're a partner with skin in the game. When your business grows, our
+                                reputation grows. That shapes every decision we make — from build to optimisation.</p>
+                            <a class="win-link" href="#" onclick="scrollToSME('book-a-call');return false;">Book a
+                                call</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOOK A CALL -->
+            <div id="book-a-call" style="scroll-margin-top:70px;">
+                <div class="site-section">
+                    <p class="section-label reveal">Book a Call</p>
+                    <h2 class="section-title reveal">Let's Talk About<br><em
+                            style="font-style:italic;color:var(--purple-light)">Your Business</em></h2>
+                    <div class="call-section reveal">
+                        <div class="call-layout">
+                            <div class="call-info">
+                                <h3>No pitch. No pressure.</h3>
+                                <p>Just a focused 30-minute conversation about where you are, where you want to go, and
+                                    whether we're the right fit to help you get there.</p>
+                                <p>After the call, you'll have a clear picture of which systems would move the needle
+                                    for your specific business — whether you work with us or not.</p>
+                                <div class="call-benefits">
+                                    <div class="call-benefit">Free, no-obligation strategy call</div>
+                                    <div class="call-benefit">Specific to your business, not a generic pitch</div>
+                                    <div class="call-benefit">Clear next steps regardless of outcome</div>
+                                    <div class="call-benefit">Typically 25–35 minutes</div>
+                                </div>
+                            </div>
+                            <div>
+                                <form id="consultForm" onsubmit="handleConsultSubmit(event)">
+                                    <div class="form-row">
+                                        <div class="form-group"><label>First Name</label><input type="text"
+                                                placeholder="Your name" required autocomplete="given-name"></div>
+                                        <div class="form-group"><label>Last Name</label><input type="text"
+                                                placeholder="Surname" required autocomplete="family-name"></div>
+                                    </div>
+                                    <div class="form-group"><label>Business Name</label><input type="text"
+                                            placeholder="Your company" required autocomplete="organization"></div>
+                                    <div class="form-group"><label>Email Address</label><input type="email"
+                                            placeholder="you@yourcompany.com" required autocomplete="email"></div>
+                                    <div class="form-group"><label>Biggest challenge right now?</label><textarea
+                                            rows="3"
+                                            placeholder="Tell us briefly what you're working through..."></textarea>
+                                    </div>
+                                    <div class="gdpr-block">
+                                        <div class="gdpr-row">
+                                            <input type="checkbox" id="consultGdpr" required>
+                                            <label for="consultGdpr"><strong>I consent to Ascentive Acquisition
+                                                    processing my personal data</strong> to arrange my strategy call and
+                                                send follow-up, per the <a href="#" onclick="return false;">Privacy
+                                                    Policy</a>. I can withdraw at any time. *</label>
+                                        </div>
+                                        <div class="gdpr-error" id="consultGdprError">Please accept our data processing
+                                            terms to continue.</div>
+                                        <div class="gdpr-note">Your data is stored securely, never sold, processed under
+                                            UK GDPR.</div>
+                                    </div>
+                                    <button type="submit" class="submit-btn">Book My Free Strategy Call →</button>
+                                </form>
+                                <div class="success-msg" id="consultSuccess" style="margin-top:16px;">
+                                    <h3>Call Requested.</h3>
+                                    <p>We'll reach out within 24 hours to confirm your slot. You're in good hands.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ -->
+            <div id="faq" style="scroll-margin-top:70px;">
+                <div class="site-section">
+                    <p class="section-label reveal">FAQ</p>
+                    <h2 class="section-title reveal">Questions We Get Asked</h2>
+                    <div class="faq-list reveal">
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="toggleFaq(this)"><span>Do I need technical knowledge to
+                                    work with you?</span><span class="faq-icon">+</span></div>
+                            <div class="faq-answer">
+                                <p>Not at all. We handle the full technical build and walk you through everything during
+                                    onboarding. You don't need to understand how it works under the hood — just that it
+                                    works for your business.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="toggleFaq(this)"><span>How long does implementation
+                                    take?</span><span class="faq-icon">+</span></div>
+                            <div class="faq-answer">
+                                <p>Most foundational systems are live within 2–4 weeks. More complex builds or
+                                    multi-system integrations typically run 4–8 weeks. We set clear timelines after the
+                                    discovery phase so there are no surprises.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="toggleFaq(this)"><span>What tools or software will you
+                                    integrate with?</span><span class="faq-icon">+</span></div>
+                            <div class="faq-answer">
+                                <p>We work across most major CRMs, calendar platforms, email systems, and communication
+                                    tools. If you're already using something, we'll likely be able to integrate with it.
+                                    We'll confirm in the discovery call.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="toggleFaq(this)"><span>How is this different from
+                                    off-the-shelf automation tools?</span><span class="faq-icon">+</span></div>
+                            <div class="faq-answer">
+                                <p>Off-the-shelf tools are built for the average business. We configure systems around
+                                    your specific operations, team, and goals — then monitor and refine them over time.
+                                    The outcome is automation that performs, not just automation that exists.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="toggleFaq(this)"><span>What's the investment
+                                    involved?</span><span class="faq-icon">+</span></div>
+                            <div class="faq-answer">
+                                <p>Every engagement is scoped after a discovery call because every business is
+                                    different. We don't publish fixed pricing because a business with 3 team members
+                                    needs a fundamentally different solution than one with 50. What we can tell you: the
+                                    investment is directly tied to the systems you need and the impact they'll have.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="toggleFaq(this)"><span>What's the first step to getting
+                                    started?</span><span class="faq-icon">+</span></div>
+                            <div class="faq-answer">
+                                <p>A free discovery call. No commitment, no pitch — just a focused conversation about
+                                    your business and where automation can genuinely move the needle.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="text-align:center;margin-top:44px;" class="reveal">
+                        <button class="btn-primary" onclick="scrollToSME('book-a-call')">Still have questions? Let's
+                            Talk</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FOOTER -->
+            <footer>
+                <div class="footer-top">
+                    <div class="footer-brand">
+                        <h3>ASCENTIVE<span>.</span></h3>
+                        <div class="brand-sub">Acquisition</div>
+                        <div class="brand-desc">We build intelligent automation systems tailored to growing businesses —
+                            designed to fit, built to scale.</div>
+                        <div class="socials">
+                            <a class="social-link" href="#">in</a>
+                            <a class="social-link" href="#">ig</a>
+                            <a class="social-link" href="#">X</a>
+                            <a class="social-link" href="#">yt</a>
+                        </div>
+                    </div>
+                    <div class="footer-links">
+                        <h4>What We Do</h4>
+                        <ul>
+                            <li><a href="#" onclick="scrollToSME('how-ascentive-works');return false;">How Ascentive
+                                    Works</a></li>
+                            <li><a href="#" onclick="scrollToSME('why-different');return false;">Why We're Different</a>
+                            </li>
+                            <li><a href="#" onclick="scrollToSME('what-we-install');return false;">What We Install</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="footer-links">
+                        <h4>How It Works</h4>
+                        <ul>
+                            <li><a href="#" onclick="scrollToSME('how-it-works');return false;">The Process</a></li>
+                            <li><a href="#" onclick="scrollToSME('why-worth-it');return false;">Why It's Worth It</a>
+                            </li>
+                            <li><a href="#" onclick="scrollToSME('win-win');return false;">The Win-Win</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links">
+                        <h4>Get in Touch</h4>
+                        <ul>
+                            <li><a href="#" onclick="scrollToSME('book-a-call');return false;">Book a Free Call</a></li>
+                            <li><a href="#" onclick="scrollToSME('faq');return false;">FAQ</a></li>
+                            <li><a href="#" onclick="goHome();return false;">Enterprise</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>© 2025 Ascentive Acquisition. All rights reserved.</p>
+                    <p style="color:var(--purple-light);font-size:0.56rem;letter-spacing:0.15em;">Built to Ascend.</p>
+                </div>
+            </footer>
+
+        </div><!-- end sme-page -->
+    </div><!-- end main-site -->
+
+    <!-- CALENDAR MODAL -->
+    <div class="cal-modal-overlay" id="calModalOverlay">
+        <div class="cal-modal">
+            <button class="cal-modal-close" onclick="closeCalModal()">&#215;</button>
+            <div class="cal-modal-header">
+                <span class="cal-modal-badge">Step 1 of 1 — Choose Your Time</span>
+                <h2 class="cal-modal-title">Pick a time that works for you.</h2>
+            </div>
+            <div class="cal-modal-body">
+                <p class="cal-modal-desc">Select an available slot below for your free 30-minute strategy call.
+                    Confirmation sent instantly.</p>
+                <!-- Cal.com inline embed — vuyomalinga -->
+                <div id="cal-embed-container" style="width:100%;min-height:580px;border-radius:4px;overflow:hidden;">
+                </div>
+                <div class="cal-modal-footer">🔒 Your details are protected. We never share your information.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOOKING CONFIRMED MODAL -->
+    <div class="cal-modal-overlay" id="confirmModalOverlay">
+        <div class="confirm-modal">
+            <div class="confirm-body">
+                <div class="confirm-icon">
+                    <svg viewBox="0 0 24 24">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </div>
+                <h3>You're booked.<br><em>Welcome to the future.</em></h3>
+                <div class="confirm-divider"></div>
+                <p class="hi">Thanks for booking — we'll be in touch with you soon.</p>
+                <p>Congratulations on taking the first steps towards immersing yourself in the <strong
+                        style="color:var(--purple-light)">future of business</strong>. A confirmation has been sent to
+                    your email.</p>
+                <p style="margin-top:10px;">We look forward to learning about your business and showing you exactly
+                    what's possible.</p>
+                <div class="confirm-divider"></div>
+                <p style="font-size:0.63rem;color:var(--grey);">Need to reschedule? Reply to your confirmation email.
+                </p>
+                <button class="submit-btn"
+                    style="margin-top:24px;max-width:220px;margin-left:auto;margin-right:auto;display:block;"
+                    onclick="closeConfirmModal()">Back to Site</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SERVICE PANEL -->
+    <div class="service-panel-overlay" id="panelOverlay" onclick="closePanel()"></div>
+    <div class="service-panel" id="servicePanel">
+        <button class="panel-close" onclick="closePanel()">&#215;</button>
+        <span class="panel-badge" id="panelBadge">Service</span>
+        <h2 class="panel-title" id="panelTitle">Title</h2>
+        <p class="panel-intro" id="panelIntro"></p>
+        <div class="panel-stat-row" id="panelStats"></div>
+        <div class="panel-steps-title">HOW WE BUILD THIS FOR YOU</div>
+        <div id="panelSteps"></div>
+        <button class="panel-cta" onclick="closePanel();scrollToSME('book-a-call')">Book a Free Call to Get Started
+            →</button>
+    </div>
+
+    <script>
+        // ========== CURSOR (desktop only) ==========
+        const cursor = document.getElementById('cursor');
+        const trail = document.getElementById('cursorTrail');
+        if (window.matchMedia('(pointer:fine)').matches && cursor) {
+            let mX = 0, mY = 0, tX = 0, tY = 0;
+            document.addEventListener('mousemove', e => { mX = e.clientX; mY = e.clientY; cursor.style.left = mX - 5 + 'px'; cursor.style.top = mY - 5 + 'px'; });
+            function animateTrail() { tX += (mX - tX) * 0.12; tY += (mY - tY) * 0.12; trail.style.left = tX - 15 + 'px'; trail.style.top = tY - 15 + 'px'; requestAnimationFrame(animateTrail); }
+            animateTrail();
+            document.querySelectorAll('a,button,.split-card,.faq-question,.service-card').forEach(el => {
+                el.addEventListener('mouseenter', () => { cursor.style.transform = 'scale(2)'; trail.style.transform = 'scale(1.5)'; trail.style.borderColor = 'var(--purple-glow)'; });
+                el.addEventListener('mouseleave', () => { cursor.style.transform = 'scale(1)'; trail.style.transform = 'scale(1)'; trail.style.borderColor = 'var(--purple-bright)'; });
+            });
+        }
+
+        // ========== ENTRY ==========
+        const entry = document.getElementById('entry');
+        const mainSite = document.getElementById('main-site');
+        let triggered = false;
+        function triggerEntry() {
+            if (triggered) return; triggered = true;
+            entry.classList.add('entry-slide-out');
+            mainSite.classList.add('visible');
+            setTimeout(() => { entry.style.display = 'none'; }, 1000);
+        }
+        // Auto-trigger after delay
+        setTimeout(triggerEntry, 2800);
+        // Touch/click to enter
+        entry.addEventListener('click', triggerEntry);
+        entry.addEventListener('touchend', e => { e.preventDefault(); triggerEntry(); }, { passive: false });
+        document.addEventListener('keydown', () => { if (!triggered) triggerEntry(); });
+
+        // ========== PAGE NAV ==========
+        function showPage(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(page === 'sme' ? 'sme-page' : 'corp-page').classList.add('active');
+            document.getElementById('navCenter').style.display = page === 'sme' ? 'flex' : 'none';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function goHome() {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('split-page').classList.add('active');
+            document.getElementById('navCenter').style.display = 'none';
+            closeMobileNav();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        document.getElementById('navCenter').style.display = 'none';
+
+        function scrollToSME(id) {
+            if (!document.getElementById('sme-page').classList.contains('active')) {
+                document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+                document.getElementById('sme-page').classList.add('active');
+                document.getElementById('navCenter').style.display = 'flex';
+            }
+            setTimeout(() => {
+                const el = document.getElementById(id);
+                if (el) { const top = el.getBoundingClientRect().top + window.scrollY - 70; window.scrollTo({ top, behavior: 'smooth' }); }
+            }, 100);
+        }
+
+        // ========== MOBILE NAV ==========
+        function toggleMobileNav() {
+            const nav = document.getElementById('mobileNav');
+            const btn = document.getElementById('hamburgerBtn');
+            const isOpen = nav.classList.contains('open');
+            nav.classList.toggle('open');
+            btn.classList.toggle('active');
+            document.body.style.overflow = isOpen ? '' : 'hidden';
+        }
+        function closeMobileNav() {
+            document.getElementById('mobileNav').classList.remove('open');
+            document.getElementById('hamburgerBtn').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Close mobile nav on outside tap
+        document.addEventListener('click', e => {
+            const nav = document.getElementById('mobileNav');
+            const btn = document.getElementById('hamburgerBtn');
+            if (nav.classList.contains('open') && !nav.contains(e.target) && !btn.contains(e.target)) {
+                closeMobileNav();
+            }
+        });
+
+        // ========== FAQ ==========
+        function toggleFaq(el) {
+            const item = el.parentElement;
+            const isOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+            if (!isOpen) item.classList.add('open');
+        }
+
+        // ========== FORMS ==========
+        function handleCorpSubmit(e) {
+            e.preventDefault();
+            const gdpr = document.getElementById('corpGdpr');
+            const err = document.getElementById('corpGdprError');
+            if (!gdpr.checked) { err.classList.add('show'); gdpr.closest('.gdpr-block').style.borderColor = 'rgba(248,113,113,0.5)'; return; }
+            err.classList.remove('show');
+            document.getElementById('corpForm').style.display = 'none';
+            document.getElementById('corpSuccess').style.display = 'block';
+        }
+        function handleConsultSubmit(e) {
+            e.preventDefault();
+            const gdpr = document.getElementById('consultGdpr');
+            const err = document.getElementById('consultGdprError');
+            if (!gdpr.checked) {
+                err.classList.add('show');
+                gdpr.closest('.gdpr-block').style.borderColor = 'rgba(248,113,113,0.5)';
+                gdpr.closest('.gdpr-block').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+            err.classList.remove('show');
+            openCalModal();
+        }
+        // Clear GDPR error on check
+        document.addEventListener('change', function (e) {
+            if (e.target.type === 'checkbox' && e.target.closest('.gdpr-block') && e.target.checked) {
+                e.target.closest('.gdpr-block').style.borderColor = '';
+                const err = e.target.closest('.gdpr-block').querySelector('.gdpr-error');
+                if (err) err.classList.remove('show');
+            }
+        });
+        // ===== CAL.COM MODAL =====
+        var calLoaded = false;
+        function openCalModal() {
+            document.getElementById('calModalOverlay').classList.add('open');
+            document.body.style.overflow = 'hidden';
+            if (!calLoaded) { calLoaded = true; setTimeout(initCal, 120); }
+        }
+        function closeCalModal() {
+            document.getElementById('calModalOverlay').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+        function initCal() {
+            (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+            Cal("init", "ascentive", { origin: "https://cal.com" });
+            Cal.ns.ascentive("inline", { elementOrSelector: "#cal-embed-container", calLink: "vuyomalinga", layout: "month_view", config: { theme: "dark" } });
+            Cal.ns.ascentive("on", { action: "bookingSuccessful", callback: function () { closeCalModal(); showBookingConfirmed(); } });
+        }
+        function showBookingConfirmed() {
+            const f = document.getElementById('consultForm'); const s = document.getElementById('consultSuccess');
+            if (f) f.style.display = 'none'; if (s) s.style.display = 'block';
+            setTimeout(function () {
+                document.getElementById('confirmModalOverlay').classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }, 150);
+        }
+        function closeConfirmModal() {
+            document.getElementById('confirmModalOverlay').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+        document.getElementById('calModalOverlay').addEventListener('click', function (e) { if (e.target === this) closeCalModal(); });
+        document.getElementById('confirmModalOverlay').addEventListener('click', function (e) { if (e.target === this) closeConfirmModal(); });
+
+        // ========== PARTICLES (reduced on mobile) ==========
+        function createParticles() {
+            const c = document.getElementById('particleContainer');
+            if (!c) return;
+            const count = window.innerWidth < 640 ? 10 : 22;
+            for (let i = 0; i < count; i++) {
+                const p = document.createElement('div'); p.className = 'particle';
+                const size = Math.random() * 3 + 1;
+                p.style.cssText = `width:${size}px;height:${size}px;left:${Math.random() * 100}%;animation-duration:${Math.random() * 14 + 10}s;animation-delay:${Math.random() * -20}s;--drift:${(Math.random() - 0.5) * 160}px;opacity:${Math.random() * 0.6 + 0.3};`;
+                c.appendChild(p);
+            }
+        }
+        createParticles();
+
+        // ========== SCROLL REVEAL ==========
+        const revealObs = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in-view'); });
+        }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+        // ========== SERVICE PANEL ==========
+        const panelData = {
+            booking: { badge: '01 — Booking Automation', title: 'Never Chase a Prospect Again', intro: 'Your booking system should work 24/7 without you. We build end-to-end automation that qualifies, schedules, and confirms calls — integrating with your calendar, CRM, and email so nothing slips through.', stats: [{ num: '87%', label: 'Reduction in no-shows' }, { num: '3×', label: 'More booked calls' }, { num: '<2min', label: 'Average response' }], steps: [{ title: 'Audit your current booking friction', body: 'We map every point where a lead could drop off — from first touch to confirmed call — and identify exactly where automation adds the most impact.' }, { title: 'Build your qualification flow', body: 'We configure a smart intake form or chatbot that filters out unqualified leads before they ever hit your calendar, saving you hours of dead-end calls.' }, { title: 'Connect your calendar & CRM', body: 'Your booking system syncs live with your calendar and CRM, auto-creating contact records, setting reminders, and triggering follow-up sequences on booking.' }, { title: 'Automated confirmation & reminders', body: 'Every booked prospect receives a confirmation, a 24-hour reminder, and a 1-hour reminder — reducing no-shows by an average of 87%.' }, { title: 'Live in 7–14 days', body: 'Most booking automation builds go live within two weeks, including testing, integration, and a full handover walkthrough with your team.' }] },
+            database: { badge: '02 — Database Cleaning', title: 'Turn Your CRM Into a Revenue Asset', intro: 'A dirty database is one of the most expensive problems in business — and most owners don\'t know they have it. We clean, structure, and segment your entire database so it becomes a tool that actually generates revenue.', stats: [{ num: '68%', label: 'Avg duplicate reduction' }, { num: '2.4×', label: 'Deliverability lift' }, { num: '40%', label: 'More conversions' }], steps: [{ title: 'Full database audit', body: 'We export and analyse your entire CRM — identifying duplicates, bounced emails, missing fields, outdated records, and untagged contacts that are costing you opportunities.' }, { title: 'Deduplication & merging', body: 'Every duplicate is identified and resolved. Contact records are merged intelligently, preserving history while eliminating the noise that makes your data untrustworthy.' }, { title: 'Segmentation & tagging', body: 'Contacts are categorised by status, engagement level, industry, source, and value — so you can run targeted campaigns rather than blasting your entire list.' }, { title: 'Enrichment & validation', body: 'Where data is missing, we enrich it. Email addresses are validated. Phone numbers are formatted. LinkedIn URLs are added where possible.' }, { title: 'Ongoing maintenance rules', body: 'We set up automated rules that keep your database clean going forward — new contacts are auto-tagged, duplicates are flagged, and stale records are queued for review.' }] },
+            dashboard: { badge: '03 — Reporting Dashboards', title: 'See Everything That Matters. In One Place.', intro: 'Most businesses are flying blind — making decisions based on gut feel because their data is scattered across five tools. We build live dashboards that give you a real-time view of your pipeline, performance, and growth metrics.', stats: [{ num: '12hrs', label: 'Saved per week' }, { num: '100%', label: 'Real-time data' }, { num: '1 view', label: 'Across all tools' }], steps: [{ title: 'Identify your key metrics', body: 'We work with you to define the 8–12 numbers that actually tell you how your business is performing — not vanity metrics, but the ones that drive real decisions.' }, { title: 'Connect your data sources', body: 'We integrate your CRM, email platform, ad accounts, booking tool, and any other relevant system into a single data pipeline that updates in real time.' }, { title: 'Build your dashboard', body: 'A clean, visual dashboard is designed and built — showing your most important metrics at a glance, with drill-down capability for deeper analysis when needed.' }, { title: 'Automated reporting', body: 'Weekly summary reports are sent to your inbox automatically. Key stakeholders can get their own view without logging into every tool.' }, { title: 'Alerts & anomaly detection', body: 'You\'re notified immediately if something unusual happens — a spike in cancellations, a drop in open rates, a conversion rate below threshold.' }] },
+            workflow: { badge: '04 — AI Workflow Optimisation', title: 'Rebuild How Your Business Runs — From the Inside Out', intro: 'Your team is spending time on tasks that shouldn\'t need humans. We map your internal processes, identify every manual, repetitive task, and rebuild the workflow around AI.', stats: [{ num: '60%', label: 'Manual tasks eliminated' }, { num: '3.1×', label: 'Team output increase' }, { num: '<4wks', label: 'Avg implementation' }], steps: [{ title: 'Workflow mapping session', body: 'We spend time with your team understanding every process that touches your business — from lead intake to client onboarding to reporting. We find the friction, the repetition, and the gaps.' }, { title: 'AI opportunity audit', body: 'Every manual process is assessed for automation potential. We prioritise by impact and effort, building a clear roadmap of what gets automated first and why.' }, { title: 'Build & integrate', body: 'We configure the automation layer — whether that\'s AI-assisted email drafting, automated task creation, trigger-based notifications, or intelligent routing between team members.' }, { title: 'Team training', body: 'Automation only sticks if your team understands and trusts it. We run a full training session so everyone knows how the new workflow operates.' }, { title: 'Iteration & optimisation', body: 'Over the first 30 days post-launch, we monitor usage, collect feedback, and make refinements. The goal is a workflow your team actually loves using.' }] },
+            reengagement: { badge: '05 — Re-Engagement Campaigns', title: 'Your Cold Leads Aren\'t Dead. They\'re Just Waiting.', intro: 'Most businesses have hundreds — sometimes thousands — of leads who expressed interest and then went quiet. We build precision re-engagement sequences that bring them back in at exactly the right moment.', stats: [{ num: '34%', label: 'Re-engagement rate' }, { num: '6.2×', label: 'ROI on dormant leads' }, { num: '21days', label: 'Avg to first response' }], steps: [{ title: 'Segment your dormant leads', body: 'We identify every contact who engaged at some point but hasn\'t responded in 60+ days. They\'re categorised by when they went cold, what stage they were at, and what might have changed since.' }, { title: 'Build the re-engagement sequence', body: 'A 5–7 step email and/or SMS sequence is written and configured — opening with a relevant, timely hook and moving toward a low-friction call to action.' }, { title: 'Personalisation at scale', body: 'Every message references something specific — their industry, company size, or last known interaction — so it reads like it was written just for them.' }, { title: 'Launch & monitor', body: 'The campaign goes live with tracking on open rates, click-throughs, replies, and bookings. We watch the early data closely and adjust subject lines and copy if needed within the first 72 hours.' }, { title: 'Handoff to live pipeline', body: 'Any lead who responds is automatically flagged in your CRM, tagged as re-engaged, and routed into your active follow-up or booking flow.' }] },
+            nurture: { badge: '06 — Lead Nurturing Systems', title: 'The Follow-Up That Closes Deals You Never Knew You Were Losing', intro: 'The average prospect needs 7–12 touchpoints before they\'re ready to buy. Most businesses stop at 2 or 3. We build automated nurture sequences that stay in front of your leads for weeks and months.', stats: [{ num: '7–12', label: 'Touchpoints to close' }, { num: '80%', label: 'Leads cold after 2 follow-ups' }, { num: '2.8×', label: 'Lift in close rate' }], steps: [{ title: 'Map the buyer journey', body: 'We define the stages a prospect moves through from first contact to client — and identify what questions, objections, and signals appear at each stage.' }, { title: 'Write the sequence', body: 'A series of 8–15 emails is written — each addressing a specific question, objection, or trust signal. Copy is positioned to educate and build authority, not sell aggressively.' }, { title: 'Configure intelligent triggers', body: 'Sequences respond to behaviour: if someone opens email 3 but doesn\'t click, they get a different message than someone who clicks through. The system adapts.' }, { title: 'CRM integration & tagging', body: 'Every action a lead takes is tracked and recorded. Their engagement score updates automatically. When they hit a threshold, your team is notified or a booking CTA is triggered.' }, { title: 'Ongoing refinement', body: 'We review performance at 30 and 60 days — optimising subject lines, message length, send timing, and CTA placement based on real data.' }] }
+        };
+
+        function openPanel(key) {
+            const d = panelData[key];
+            if (!d) return;
+            document.getElementById('panelBadge').textContent = d.badge;
+            document.getElementById('panelTitle').textContent = d.title;
+            document.getElementById('panelIntro').textContent = d.intro;
+            document.getElementById('panelStats').innerHTML = d.stats.map(s => `<div class="panel-stat"><span class="panel-stat-num">${s.num}</span><span class="panel-stat-label">${s.label}</span></div>`).join('');
+            document.getElementById('panelSteps').innerHTML = d.steps.map((s, i) => `<div class="panel-step"><div class="panel-step-num">0${i + 1}</div><div class="panel-step-content"><h5>${s.title}</h5><p>${s.body}</p></div></div>`).join('');
+            document.getElementById('panelOverlay').classList.add('open');
+            document.getElementById('servicePanel').classList.add('open');
+            document.body.style.overflow = 'hidden';
+            // Scroll panel to top
+            document.getElementById('servicePanel').scrollTop = 0;
+        }
+        function closePanel() {
+            document.getElementById('panelOverlay').classList.remove('open');
+            document.getElementById('servicePanel').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+        // Close panel with back swipe / escape
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') { closePanel(); closeCalModal(); closeConfirmModal(); } });
+
+        // Touch swipe to close panel
+        let panelTouchStartX = 0;
+        document.getElementById('servicePanel').addEventListener('touchstart', e => { panelTouchStartX = e.changedTouches[0].screenX; }, { passive: true });
+        document.getElementById('servicePanel').addEventListener('touchend', e => {
+            const diff = e.changedTouches[0].screenX - panelTouchStartX;
+            if (diff > 80) closePanel();
+        }, { passive: true });
+
+        // ========== ROI CHART ==========
+        function drawROIChart() {
+            const canvas = document.getElementById('roiChart');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const dpr = window.devicePixelRatio || 1;
+            const rect = canvas.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            canvas.width = rect.width * dpr; canvas.height = rect.height * dpr;
+            ctx.scale(dpr, dpr);
+            const W = rect.width, H = rect.height;
+            const isMobile = W < 360;
+            const pad = { top: 20, right: isMobile ? 8 : 16, bottom: 36, left: isMobile ? 36 : 46 };
+            const chartW = W - pad.left - pad.right, chartH = H - pad.top - pad.bottom;
+            const months = ['M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8', 'M9', 'M10', 'M11', 'M12'];
+            const investment = [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100];
+            const returns = [30, 55, 75, 100, 130, 165, 200, 235, 280, 330, 385, 450];
+            const maxVal = 500;
+            function xPos(i) { return pad.left + (i / (months.length - 1)) * chartW; }
+            function yPos(v) { return pad.top + chartH - (v / maxVal) * chartH; }
+
+            ctx.strokeStyle = 'rgba(107,33,168,0.12)'; ctx.lineWidth = 1;
+            for (let i = 0; i <= 5; i++) { const y = pad.top + (i / 5) * chartH; ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(pad.left + chartW, y); ctx.stroke(); }
+
+            ctx.beginPath(); ctx.strokeStyle = 'rgba(139,138,155,0.5)'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]);
+            investment.forEach((v, i) => { i === 0 ? ctx.moveTo(xPos(i), yPos(v)) : ctx.lineTo(xPos(i), yPos(v)); });
+            ctx.stroke(); ctx.setLineDash([]);
+
+            const grad = ctx.createLinearGradient(0, pad.top, 0, pad.top + chartH);
+            grad.addColorStop(0, 'rgba(147,51,234,0.28)'); grad.addColorStop(1, 'rgba(147,51,234,0.02)');
+            ctx.beginPath();
+            returns.forEach((v, i) => { i === 0 ? ctx.moveTo(xPos(i), yPos(v)) : ctx.lineTo(xPos(i), yPos(v)); });
+            ctx.lineTo(xPos(returns.length - 1), yPos(0)); ctx.lineTo(xPos(0), yPos(0)); ctx.closePath();
+            ctx.fillStyle = grad; ctx.fill();
+
+            ctx.beginPath(); ctx.strokeStyle = 'rgba(168,85,247,0.9)'; ctx.lineWidth = 2.5;
+            returns.forEach((v, i) => { i === 0 ? ctx.moveTo(xPos(i), yPos(v)) : ctx.lineTo(xPos(i), yPos(v)); });
+            ctx.stroke();
+
+            ctx.beginPath(); ctx.strokeStyle = 'rgba(168,85,247,0.18)'; ctx.lineWidth = 6;
+            returns.forEach((v, i) => { i === 0 ? ctx.moveTo(xPos(i), yPos(v)) : ctx.lineTo(xPos(i), yPos(v)); });
+            ctx.stroke();
+
+            returns.forEach((v, i) => {
+                if (i % 2 === 0) { ctx.beginPath(); ctx.arc(xPos(i), yPos(v), 3, 0, Math.PI * 2); ctx.fillStyle = '#c084fc'; ctx.fill(); }
+            });
+
+            const fontSize = isMobile ? 8 : 10;
+            ctx.fillStyle = 'rgba(139,138,155,0.65)'; ctx.font = `${fontSize}px Montserrat`; ctx.textAlign = 'center';
+            months.forEach((m, i) => { if (i % 2 === 0) ctx.fillText(m, xPos(i), H - 6); });
+            ctx.textAlign = 'right';
+            [0, 100, 200, 300, 400, 500].forEach(v => { ctx.fillText(v === 0 ? '0' : `${v}%`, pad.left - 4, yPos(v) + 4); });
+        }
+
+        const roiObs = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) { drawROIChart(); roiObs.disconnect(); } });
+        }, { threshold: 0.2 });
+        const roiSection = document.getElementById('why-worth-it');
+        if (roiSection) roiObs.observe(roiSection);
+        window.addEventListener('resize', () => { if (document.getElementById('roiChart')) drawROIChart(); }, 250);
+    </script>
+</body>
+
+</html>
